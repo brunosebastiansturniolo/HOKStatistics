@@ -357,11 +357,6 @@
                   @if (selectedItem.tier === 'basic') {
                     <p class="detail-note">{{ t('Community reference price; check it in the current client.') }} {{ itemNote(selectedItem) }}</p>
                   } @else if (itemNote(selectedItem); as note) { <p class="detail-note">{{ note }}</p> }
-                  <div class="detail-sources">
-                    @if (selectedItem.provenance?.source) { <a [href]="selectedItem.provenance?.source" target="_blank" rel="noreferrer">{{ t('Item source') }} ↗</a> }
-                    @if (selectedItem.provenance?.iconSource) { <a [href]="selectedItem.provenance?.iconSource" target="_blank" rel="noreferrer">{{ t('Icon source') }} ↗</a> }
-                    @if (selectedItem.provenance?.wikiSource) { <a [href]="selectedItem.provenance?.wikiSource" target="_blank" rel="noreferrer">{{ t('Equipment table') }} ↗</a> }
-                  </div>
                 </div>
               </div>
             } @else {
@@ -414,7 +409,7 @@
         }
       </section>
 
-      <footer class="page-footer"><span>{{ t('Changes are saved automatically in this browser.') }}</span><span>{{ t('Icons linked from HoKStats and the community wiki; components without a verified image use initials.') }}</span></footer>
+      <footer class="page-footer"><span>{{ t('Changes are saved automatically in this browser.') }}</span></footer>
     </div>
     } @else if (currentView() === 'items') {
       <div class="page-content item-editor-page" data-testid="item-editor">
@@ -546,9 +541,8 @@
               </div>
 
               <div class="editor-form-section">
-                <h3>{{ t('Source and verification') }}</h3>
+                <h3>{{ t('Verification notes') }}</h3>
                 <div class="editor-main-grid">
-                  <label class="editor-field"><span>{{ t('Source URL') }}</span><input type="url" [value]="draft.source" (input)="updateEditorField('source', $event)" /></label>
                   <label class="editor-field"><span>{{ t('Data status') }}</span><input type="text" [value]="draft.status" (input)="updateEditorField('status', $event)" /></label>
                 </div>
                 <label class="editor-field"><span>{{ t('Shared data note') }}</span><textarea rows="2" [value]="draft.note" (input)="updateEditorField('note', $event)"></textarea></label>
@@ -802,8 +796,7 @@
   "cost": 300,
   "icon": "assets/items/example-boots.webp",
   "effects": {{ '{ "movementSpeed": { "flat": 30 }, "attackSpeed": { "percent": 0.05 } }' }},
-  "recipe": [],
-  "provenance": {{ '{ "status": "unverified", "note": "Check against the game client" }' }}
+  "recipe": []
 {{ '}' }}</pre>
       <p>{{ t('Put local icons under public/assets/items and use assets/items/filename.webp; an imported JSON can also include a data:image base64 icon.') }}</p>
       <pre class="language-json-example">{{ '{' }}

@@ -35,7 +35,6 @@ interface ItemEditorDraft {
   icon: string;
   effects: Partial<Record<HeroStat, ItemEffect>>;
   recipe: string[];
-  source: string;
   note: string;
   status: string;
 }
@@ -643,7 +642,6 @@ export class App {
       icon: '',
       effects: {},
       recipe: [],
-      source: '',
       note: '',
       status: 'user-edited',
     });
@@ -662,7 +660,6 @@ export class App {
       icon: item.icon,
       effects: structuredClone(item.effects),
       recipe: [...item.recipe],
-      source: item.provenance?.source ?? '',
       note: item.provenance?.note ?? '',
       status: item.provenance?.status ?? 'user-edited',
     });
@@ -687,7 +684,7 @@ export class App {
     this.editorTranslations.update((translations) => ({ ...translations, [localeId]: updated }));
   }
 
-  protected updateEditorField(field: 'id' | 'category' | 'tier' | 'cost' | 'source' | 'note' | 'status', event: Event): void {
+  protected updateEditorField(field: 'id' | 'category' | 'tier' | 'cost' | 'note' | 'status', event: Event): void {
     const draft = this.editorDraft();
     if (!draft) return;
     const input = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -802,7 +799,7 @@ export class App {
         effects: draft.effects,
         recipe: this.tierAllowsRecipe(draft.tier) ? draft.recipe : [],
         provenance: {
-          source: draft.source.trim(),
+          iconSource: this.catalog().items.find((existing) => existing.id === this.editingItemId())?.provenance?.iconSource,
           note: draft.note.trim(),
           status: draft.status.trim() || 'user-edited',
         },

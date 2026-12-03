@@ -62,7 +62,7 @@ Los datos fuente están separados por dominio; los textos y nombres traducidos e
 - `src/app/data/calculation-profiles.json`: perfiles nombrados y reglas matemáticas seleccionables.
 - `src/app/data/heroes.json`: IDs, iconos y atributos base de los héroes.
 - `src/app/data/arcanas.json`: efectos compartidos e IDs de categoría para las arcanas.
-- `src/app/data/items/*.json`: objetos con categoría, nivel, coste, icono, efectos, fuentes y receta. Los niveles predeterminados son `basic` y `advanced`; `intermediate.json` y `enchanted.json` conservan grupos históricos, cuyos objetos ahora pertenecen a `advanced`.
+- `src/app/data/items/*.json`: objetos con categoría, nivel, coste, icono, efectos y receta. Los niveles predeterminados son `basic` y `advanced`; `intermediate.json` y `enchanted.json` conservan grupos históricos, cuyos objetos ahora pertenecen a `advanced`.
 - `src/app/data/languages/{locale}/ui.json`: textos de interfaz y etiquetas traducibles.
 - `src/app/data/languages/{locale}/heroes.json`: nombres, roles y descripciones de héroes.
 - `src/app/data/languages/{locale}/arcanas.json`: nombres y descripciones de arcanas, vinculados por ID.
@@ -73,7 +73,7 @@ Las recetas enlazan objetos usando IDs estables, nunca nombres traducidos. El na
 
 Los datos actuales son referencias comunitarias y transcripciones de capturas, no valores oficiales garantizados. Los valores desconocidos pueden permanecer vacíos; la app no los suma.
 
-Los iconos de objetos disponibles están guardados localmente en `public/assets/items/` (79 PNG de HoKStats y 19 WebP derivados de imágenes de Honor of Kings Wiki/Fandom). Cada ficha conserva el enlace de origen en `provenance.iconSource`; los objetos sin una imagen descargable usan el fallback de iniciales. Las imágenes siguen sujetas a los derechos y condiciones de sus fuentes.
+Los iconos de objetos disponibles están guardados localmente en `public/assets/items/` (79 PNG de HoKStats y 19 WebP derivados de imágenes de Honor of Kings Wiki/Fandom). Los objetos sin imagen usan el fallback de iniciales. Para mostrar una imagen no hace falta guardar ni proporcionar una URL de origen; las imágenes siguen sujetas a los derechos y condiciones de sus fuentes.
 
 ### Portada xianxia y retrato portable
 
@@ -150,8 +150,7 @@ Añádelo al archivo correspondiente al nivel, por ejemplo `src/app/data/items/b
     "movementSpeed": { "flat": 30 },
     "attackSpeed": { "percent": 0.05 }
   },
-  "recipe": [],
-  "provenance": { "status": "unverified", "note": "Verificar en el cliente" }
+  "recipe": []
 }
 ```
 
@@ -162,9 +161,9 @@ Añádelo al archivo correspondiente al nivel, por ejemplo `src/app/data/items/b
 - `icon`: ruta del icono (preferida para los datos del proyecto), URL HTTPS o imagen PNG/JPEG/WebP/SVG codificada como `data:image/...;base64,...`.
 - `effects`: atributo con `flat` para cantidades fijas o `percent` como decimal (`5%` = `0.05`). Si no se conoce, usa `{}`; no inventes datos.
 - `recipe`: arreglo de IDs de los componentes, por ejemplo `["ironbrand", "bloodsoul"]`; no uses nombres, así cada idioma puede ordenarlos sin romper las recetas.
-- `provenance`: fuente, estado y nota opcionales para indicar de dónde salió el dato y si está verificado.
+- Los metadatos de procedencia de catálogos anteriores son opcionales y no se muestran en la ficha del objeto. Para añadir una imagen basta con indicar su ruta en `icon`.
 
-Los componentes pueden tener sus propias recetas, así que las relaciones forman un árbol de IDs. No crees ciclos ni referencias a objetos inexistentes. Para un icono local, copia el archivo a `public/assets/items/` y escribe su ruta, por ejemplo `assets/items/example-boots.webp`; registra el enlace de atribución en `provenance.iconSource`. Para que el icono viaje dentro del respaldo, usa un `data:image/...;base64,...` en `icon` o comparte también el archivo.
+Los componentes pueden tener sus propias recetas, así que las relaciones forman un árbol de IDs. No crees ciclos ni referencias a objetos inexistentes. Para un icono local, copia el archivo a `public/assets/items/` y escribe su ruta, por ejemplo `assets/items/example-boots.webp`; no hace falta añadir un enlace de origen. Para que el icono viaje dentro del respaldo, usa un `data:image/...;base64,...` en `icon` o comparte también el archivo.
 
 ### Añadir o corregir una traducción
 

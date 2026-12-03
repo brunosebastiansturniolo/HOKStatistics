@@ -47,6 +47,8 @@ describe('App', () => {
     expect(compiled.querySelector('[data-testid="item-editor"]')).toBeTruthy();
     expect(compiled.querySelector('[data-testid="editor-item-axe-of-torment"]')?.classList.contains('selected')).toBe(true);
     expect(compiled.querySelector<HTMLInputElement>('[data-testid="item-name-es"]')?.value).toBe('Hacha del Tormento');
+    expect(compiled.querySelector('.item-form-panel input[type="url"]')).toBeNull();
+    expect(compiled.querySelector('.editor-image-preview img')?.getAttribute('src')).toBe('assets/items/axe-of-torment.png');
   });
 
   it('creates a localized hero from the hero selector and selects it for the build', async () => {
@@ -452,6 +454,7 @@ describe('App', () => {
     fixture.detectChanges();
     compiled.querySelector<HTMLButtonElement>('[data-testid="new-item"]')?.click();
     fixture.detectChanges();
+    expect(compiled.querySelector('.item-form-panel input[type="url"]')).toBeNull();
 
     setInput('[data-testid="item-name-es"]', 'Botas de prueba');
     setInput('[data-testid="item-name-en"]', 'Test Boots');
@@ -492,6 +495,7 @@ describe('App', () => {
     });
     expect(savedItem.recipe).toHaveLength(1);
     expect(savedItem.icon).toMatch(/^data:image\/png;base64,/);
+    expect(savedItem.provenance.source).toBeUndefined();
     expect(savedLocales.find((locale: { locale: string }) => locale.locale === 'es').entities.items['botas-de-prueba'].name).toBe('Botas de prueba');
     expect(savedLocales.find((locale: { locale: string }) => locale.locale === 'en').entities.items['botas-de-prueba'].name).toBe('Test Boots');
     expect(savedLocales.find((locale: { locale: string }) => locale.locale === 'zh-CN').entities.items['botas-de-prueba'].name).toBe('测试靴子');
@@ -610,7 +614,7 @@ describe('App', () => {
     expect(compiled.querySelector('[data-testid="item-card-twinblades-of-destruction"] .item-copy strong')?.textContent).toContain('Espadas Gemelas de la Destrucción');
   });
 
-  it('keeps inventory cards compact and shows wiki details in the impact panel', async () => {
+  it('keeps inventory cards compact and shows item details without source links', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -632,7 +636,7 @@ describe('App', () => {
     expect(impact.textContent).toContain('Passive - Destruction');
     expect(impact.textContent).toContain('Receta');
     expect(impact.textContent).toContain('Bonificaciones de la tabla');
-    expect(impact.querySelector('.detail-sources a')?.getAttribute('href')).toContain('/wiki/Doomsday');
+    expect(impact.querySelector('.detail-sources')).toBeNull();
   });
 
   it('switches to recipe components and links them to their finished equipment', async () => {
