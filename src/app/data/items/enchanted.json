@@ -1,0 +1,114 @@
+[
+  {
+    "id": "stormchaser-redemption",
+    "category": "roaming",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/stormchaser-redemption.webp",
+    "effects": {
+      "maxHealth": {
+        "flat": 1200
+      },
+      "movementSpeed": {
+        "percent": 0.1
+      }
+    },
+    "recipe": [
+      "stormchaser",
+      "resilient-agate",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Stormchaser_-_Redemption",
+      "wikiImage": "HoK Data Dump 258.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20258.png"
+    }
+  },
+  {
+    "id": "stormchaser-starspring",
+    "category": "roaming",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/stormchaser-starspring.webp",
+    "effects": {
+      "maxHealth": {
+        "flat": 1200
+      },
+      "movementSpeed": {
+        "percent": 0.1
+      }
+    },
+    "recipe": [
+      "stormchaser",
+      "resilient-agate",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Stomchaser_-_Starspring",
+      "wikiImage": "HoK Data Dump 259.png",
+      "wikiSource": "",
+      "note": "La ficha individual está mal escrita como Stomchaser - Starspring.",
+      "status": "provisional",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20259.png"
+    }
+  },
+  {
+    "id": "stormchaser-howl",
+    "category": "roaming",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/stormchaser-howl.webp",
+    "effects": {
+      "maxHealth": {
+        "flat": 1200
+      },
+      "movementSpeed": {
+        "percent": 0.1
+      }
+    },
+    "recipe": [
+      "stormchaser",
+      "resilient-agate",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Stormchaser_-_HowI",
+      "wikiImage": "HoK Data Dump 260.png",
+      "wikiSource": "",
+      "note": "La ficha individual escribe HowI (i mayúscula) en vez de Howl.",
+      "status": "provisional",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20260.png"
+    }
+  },
+  {
+    "id": "stormchaser-radiance",
+    "category": "roaming",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/stormchaser-radiance.webp",
+    "effects": {
+      "maxHealth": {
+        "flat": 1200
+      },
+      "movementSpeed": {
+        "percent": 0.1
+      }
+    },
+    "recipe": [
+      "stormchaser",
+      "resilient-agate",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Stormchaser_-_Radiance",
+      "wikiImage": "HoK Data Dump 261.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20261.png"
+    }
+  }
+]

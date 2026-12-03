@@ -1,0 +1,285 @@
+{
+  "axe-of-torment": {
+    "name": "Axe of Torment",
+    "passives": [
+      "Passive - Sever: Increases Physical Pierce by 90–180."
+    ],
+    "description": "Great against squishy targets",
+    "bonuses": "80 Physical Attack, 10% Cooldown Reduction, and 500 Max Health"
+  },
+  "eternity-blade": {
+    "name": "Eternity Blade",
+    "description": "Grants high critical damage",
+    "bonuses": "120 Physical Attack, and 20% Critical Rate"
+  },
+  "shadow-ripper": {
+    "name": "Shadow Ripper",
+    "description": "Critical hits trigger Storm Strike.",
+    "bonuses": "+45 Physical Attack, +35% Attack Speed, +20% Critical Rate, and +7.5% Movement Speed.",
+    "passives": [
+      "Passive - Storm Strike: After a critical hit, increases Attack Speed by 20% and Movement Speed by 5% for 3.5s."
+    ],
+    "note": "Values transcribed from the screenshot shared on Dec 2, 2026; pending verification in the game client."
+  },
+  "doomsday": {
+    "name": "Doomsday",
+    "passives": [
+      "Passive - Destruction: Basic attacks deal additional physical damage equal to 6%–8% of the target's current Health."
+    ],
+    "description": "Boosts Basic Attack’s damage",
+    "bonuses": "40 Physical Attack, 20% Attack Speed, and 20% Physical Lifesteal, 500 Max Health"
+  },
+  "sparkforged-dagger": {
+    "name": "Sparkforged Dagger",
+    "description": "Gives Chain Lighting effect to Basic Attack",
+    "bonuses": "40 Physical Attack, 35% Attack Speed and 7.5% Movement Speed"
+  },
+  "bloodweeper": {
+    "name": "Bloodweeper",
+    "passives": [
+      "Passive - Recuperation: Grants 20% Physical Skill Lifesteal"
+    ],
+    "description": "Physical Skill Lifesteal item",
+    "bonuses": "85 Physical Attack, 25% Physical Lifesteal, and 500 Max Health"
+  },
+  "daybreaker": {
+    "name": "Daybreaker",
+    "description": "Great for Marksmen heroes",
+    "bonuses": "75 Physical Attack, 30% Attack SPeed, and 15% Critical Rate"
+  },
+  "master-sword": {
+    "name": "Master Sword",
+    "description": "Boosts Basic Attack",
+    "bonuses": "55 Physical Attack, 15% Attack Speed, 20% Critical Rate, and 600 Max Health"
+  },
+  "siege-breaker": {
+    "name": "Siege Breaker",
+    "description": "High damage attack",
+    "bonuses": "150 Physical Attack and 5% Cooldown Reduction"
+  },
+  "tempest": {
+    "name": "Tempest",
+    "description": "BA stacks Attack Speed, Movement Speed and Damage",
+    "bonuses": "50 Physical Attack, 30% Attack Speed and +600 Max Health"
+  },
+  "dreamforged-skypiercer": {
+    "name": "Dreamforged - Skypiercer",
+    "passives": [
+      "Active - Skypiercer: Enhances the next Basic Attack, knocks back target and deals extra physical damage (knockback only effective for ranged heroes). Cooldown: 30s."
+    ],
+    "description": "Basic Attack knocks back enemies",
+    "bonuses": "100 Physical Attack, 10% Critical Rate, and 800 Max Health"
+  },
+  "runic-blade": {
+    "name": "Runic Blade",
+    "passives": [
+      "Unique Passive: Increases Magic Defense by 60% of Physical Attack, up to +300 Magic Defense."
+    ],
+    "description": "Boosts Magical defense",
+    "bonuses": "90 Physical Attack, 150 Magical Defense, 600 Max health"
+  },
+  "sky-dome": {
+    "name": "Sky Dome",
+    "passives": [
+      "Active - Dispel: Removes crowd control, grants 40% damage reduction and 30% Movement Speed for 3s; a hero takedown refreshes the effect.",
+      "Passive Cooldown: 75s (Season 13 patch, verify)."
+    ],
+    "description": "Temporary damage reduction",
+    "bonuses": "80 Physical Attack, 10% Cooldown Reduction, and 150 Physical Defence"
+  },
+  "sunpool": {
+    "name": "Sunpool",
+    "passives": [
+      "Active - Daybreak: Increases Basic Attack range by 150, Movement Speed by 40%, and Basic Attack damage against nearby enemies by 30% for 5s (ranged heroes only).",
+      "Passive Cooldown: 75s (Season 13 patch, verify)."
+    ],
+    "description": "Boosts attack range",
+    "bonuses": "40 Physical Attack, 20% Attack Speed, 15% Critical Rate, and 7.5% Movement Speed"
+  },
+  "sunchaser": {
+    "name": "Sunchaser",
+    "passives": [
+      "Passive - Daybreak: Increases Basic Attack range by 125 (ranged heroes only) and Movement Speed by 20% for 5s.",
+      "Passive - Precise: Increases Basic Attack damage by 25 for 5s. Cooldown: 75s (Season 13 patch, verify)."
+    ],
+    "description": "Boosts attack range",
+    "bonuses": "40 Physical Attack, 20% Attack Speed, 15% Critical Rate, and 7.5% Movement Speed"
+  },
+  "scepter-of-reverberation": {
+    "name": "Scepter of Reverberation",
+    "description": "Heroes’ skills hits explode upon impact",
+    "bonuses": "210% Magical Attack and 7.5% Movement Speed"
+  },
+  "savant-s-wrath": {
+    "name": "Savant's Wrath",
+    "description": "Boosts Magic Attack",
+    "bonuses": "210 Magical Attack"
+  },
+  "mask-of-agony": {
+    "name": "Mask of Agony",
+    "passives": [
+      "Passive - Torment: Skills deal magical damage equal to 3% of the target's current Health over 3s (up to 200 damage to monsters). Cooldown: 3s."
+    ],
+    "description": "Boosts skill’s damage",
+    "bonuses": "100 Magical Attack, 7.5% Cooldown Reduction, and 900 Max Health"
+  },
+  "void-staff": {
+    "name": "Void Staff",
+    "description": "Anti-tank item",
+    "bonuses": "210 Magical Attack, 5% Cool down Reduction and 500 Max Health"
+  },
+  "insatiable-tome": {
+    "name": "Insatiable Tome",
+    "description": "Magical Lifesteal",
+    "bonuses": "24% Magical Lifesteal, 160 Magical Attack, and 750 Max Health"
+  },
+  "holy-grail": {
+    "name": "Holy Grail",
+    "description": "Rapidly regenerates HP and Mana",
+    "bonuses": "150 Magical Attack and 15% Cooldown Reduction, and 500 Max Health"
+  },
+  "staves-of-sorcery": {
+    "name": "Staves of Sorcery",
+    "description": "Boosts Basic Attack",
+    "bonuses": "180 Magical Attack, 300 Max Mana, 600 Max Health, and 7.5% Movement Speed"
+  },
+  "augur-s-word": {
+    "name": "Augur's Word",
+    "description": "Offense and Defense item",
+    "bonuses": "140 Magical Attack, 450 Max Mana, and 900 Max Health"
+  },
+  "breakthrough-robe": {
+    "name": "Breakthrough Robe",
+    "description": "HP converts into Magical Pierce",
+    "bonuses": "120 Magical Attack and 900 Max Health"
+  },
+  "frozen-breath": {
+    "name": "Frozen Breath",
+    "description": "Skills hits slows down enemies",
+    "bonuses": "180 Magical Attack, 7.5% Cooldown Reduction, and 500 Max Health"
+  },
+  "moon-goddess": {
+    "name": "Moon Goddess",
+    "passives": [
+      "Active - Moonguard: Grants immunity to all effects but prevents movement, attacks, and skills for 1.5s. When it ends, grants 60% Movement Speed that decays over 2s and restores (1000 + 100%) Health. Cooldown: 75s."
+    ],
+    "description": "Temporary Invincibility",
+    "bonuses": "12% Magical Lifesteal, 160 Magical Attack and 7.5% Movement Speed"
+  },
+  "dawnlight": {
+    "name": "Dawnlight",
+    "description": "Grants shield while dealing damage",
+    "bonuses": "10% Cooldown Reduction, 240 Physical Defense, and 150 Health per second"
+  },
+  "blazing-cape": {
+    "name": "Blazing Cape",
+    "passives": [
+      "Passive - Conflagration: Burns nearby enemies every second for magical damage equal to 1.5% of Max Health (double damage to minions and monsters).",
+      "Passive - Imperil: Burning an enemy reduces their Health recovery and Lifesteal by 35% for 2.5s."
+    ],
+    "description": "Burns nearby enemies",
+    "bonuses": "240 Physical Defense and 1000 Max Health"
+  },
+  "ominous-premonition": {
+    "name": "Ominous Premonition",
+    "description": "Slows attackers",
+    "bonuses": "270 Physical Defense and 1200 Max Health"
+  },
+  "glacial-buckler": {
+    "name": "Glacial Buckler",
+    "passives": [
+      "Passive - Frost Shock: After a single hit removes at least 10% of current Health, deals 130–260 magical damage nearby and reduces enemy Attack Speed by 15% and Movement Speed by 30% for 2s. Cooldown: 2s."
+    ],
+    "description": "Boosts damage and slows enemies",
+    "bonuses": "20% Cooldown Reduction, 500 Max Mana, and 360 Physical Defense"
+  },
+  "succubus-cloak": {
+    "name": "Succubus Cloak",
+    "description": "Nullifies magical damage",
+    "bonuses": "200 Magical Defense, 1000 Max health, and 100 Health per second"
+  },
+  "cuirass-of-savagery": {
+    "name": "Cuirass of Savagery",
+    "description": "Offense and Defense item",
+    "bonuses": "30 Physical Attack, 220 Physical Defense, 900 Max health, and 5% Movement Speed"
+  },
+  "longnight-guardian": {
+    "name": "Longnight Guardian",
+    "description": "Resists burst damage",
+    "bonuses": "360 Magical Defense and 1000 Max Health"
+  },
+  "sage-s-sanctuary": {
+    "name": "Sage's Sanctuary",
+    "passives": [
+      "The wiki describes a resurrection in place 2s after death, restoring 2,400–3,500 Health; confirm the current in-game passive and conditions."
+    ],
+    "description": "Resurrect on the Spot (Can be triggered two times per match)",
+    "bonuses": "140 Physical and Magical Defense"
+  },
+  "eye-of-the-phoenix": {
+    "name": "Eye of the Phoenix",
+    "description": "Boosts HP regen",
+    "bonuses": "240 Magical Defense, 1200 Max Health, 100 Health per 5 seconds"
+  },
+  "overlord-s-platemail": {
+    "name": "Overlord's Platemail",
+    "description": "Healing item",
+    "bonuses": "2000 Max Health"
+  },
+  "frostscar-s-embrace": {
+    "name": "Frostscar's Embrace",
+    "description": "Basic Attack slows enemies",
+    "bonuses": "40 Physical Attack, 10% Cooldown Reduction, 500 Max Mana, 240 Physical Defense, and 500 Max Health"
+  },
+  "phantom": {
+    "name": "Phantom",
+    "passives": [
+      "Active - Blood Fury: Consumes 30% of current Health, grants a shield equal to 50% of Health, and increases Physical Attack by 80 for 4s. Deals extra magical damage each second to nearby enemies (up to 200 to monsters). Cooldown: 75s (Season 13 patch, verify)."
+    ],
+    "description": "Grants temporary shield and boosts basic attack",
+    "bonuses": "40 Physical Attack and 1000 Max Health"
+  },
+  "winter": {
+    "name": "Winter",
+    "passives": [
+      "Active - Impact: Freezes nearby enemies for 0.5s, deals 60–200 magical damage, and slows them by 90% for 1s; an already slowed target is frozen for an extra 0.5s. Cooldown: 75s (Season 13 patch, verify)."
+    ],
+    "description": "Group Crowd Control",
+    "bonuses": "240 Physical Defense and 1000 Max Health"
+  },
+  "runeblade": {
+    "name": "Runeblade",
+    "description": "Killing monsters boosts Magical Attack",
+    "bonuses": "150 Magical Attack, 5% Cooldown Reduction, and 7% Movement Speed"
+  },
+  "rapacious-bite": {
+    "name": "Rapacious Bite",
+    "description": "Killing monster boosts attack",
+    "bonuses": "90 Physical Attack, 5% Cooldown Reduction, and 8% Movement Speed"
+  },
+  "giant-s-grip": {
+    "name": "Giant's Grip",
+    "description": "Killing monsters boosts HP",
+    "bonuses": "5% Cooldown Reduction, 1200 Max Health, and 6% Movement Speed"
+  },
+  "sage-s-tome": {
+    "name": "Sage's Tome",
+    "description": "Great item for Mages",
+    "bonuses": "350 Magical Attack and 10% Cooldown Reduction"
+  },
+  "guardian": {
+    "name": "Guardian",
+    "description": "Grants 32-60 Physical and Magical defense to allies allies within the range of 800",
+    "bonuses": "500 Max Health and 6% Movement Speed"
+  },
+  "crimson-shadow": {
+    "name": "Crimson Shadow",
+    "description": "Grants 8% Attack Speed and Cooldown Reduction, and 10 Mana every 5 seconds to all allies within the range of 800",
+    "bonuses": "500 Max Health and 6% Movement Speed"
+  },
+  "stormchaser": {
+    "name": "Stormchaser",
+    "description": "Grants 3% Movement Speed and boosts attack stats by 20",
+    "bonuses": "500 Max Health and 6% Movement Speed"
+  }
+}

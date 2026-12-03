@@ -1,0 +1,795 @@
+[
+  {
+    "id": "alchemists-amulet",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "anti-magic-cloak",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "belt-of-might",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 850,
+    "icon": "assets/items/belt-of-might.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1321.png"
+    }
+  },
+  {
+    "id": "blood-clans-grimoire",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/blood-clans-grimoire.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1222.png"
+    }
+  },
+  {
+    "id": "bloodsoul",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/bloodsoul.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1158.png"
+    }
+  },
+  {
+    "id": "cape-of-radiance",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "clandestine-cape",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/clandestine-cape.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1323.png"
+    }
+  },
+  {
+    "id": "cloth-jerkin",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 275,
+    "icon": "assets/items/cloth-jerkin.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1312.png"
+    }
+  },
+  {
+    "id": "cloud-piercer",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/cloud-piercer.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1154.png"
+    }
+  },
+  {
+    "id": "cuirass-of-swiftness",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/cuirass-of-swiftness.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1317.png"
+    }
+  },
+  {
+    "id": "dagger",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/dagger.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1112.png"
+    }
+  },
+  {
+    "id": "darknight-breastplate",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "evolution-crystal",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "enchantment-feather",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "",
+    "effects": {
+      "movementSpeed": {
+        "percent": 0.05
+      }
+    },
+    "recipe": [],
+    "provenance": {
+      "source": "",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Nombre, precio y +5% de velocidad transcritos de una captura compartida; comprobar con el cliente vigente.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "frosthold-targe",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 750,
+    "icon": "assets/items/frosthold-targe.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1324.png"
+    }
+  },
+  {
+    "id": "grand-staff",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 820,
+    "icon": "assets/items/grand-staff.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1221.png"
+    }
+  },
+  {
+    "id": "hunting-knife",
+    "category": "jungling",
+    "tier": "basic",
+    "cost": 250,
+    "icon": "assets/items/hunting-knife.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1511.png"
+    }
+  },
+  {
+    "id": "ironbrand",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "iron-sword",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 275,
+    "icon": "",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Nombre y precio transcritos de una captura compartida; bonificaciones e icono pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "knowledge-gem",
+    "category": "roaming",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/knowledge-gem.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1701.png"
+    }
+  },
+  {
+    "id": "lance-of-swiftness",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "lightfoot-shoes",
+    "category": "movement",
+    "tier": "basic",
+    "cost": 250,
+    "icon": "assets/items/lightfoot-shoes.png",
+    "effects": {
+      "movementSpeed": {
+        "flat": 30
+      }
+    },
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Bonificación de movimiento confirmada en la ficha comunitaria; revisar con el parche vigente.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1411.png"
+    }
+  },
+  {
+    "id": "meteor",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 760,
+    "icon": "assets/items/meteor.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1124.png"
+    }
+  },
+  {
+    "id": "nebulon-wood",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 840,
+    "icon": "assets/items/nebulon-wood.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1243.png"
+    }
+  },
+  {
+    "id": "nettle-gauntlet",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 750,
+    "icon": "assets/items/nettle-gauntlet.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1345.png"
+    }
+  },
+  {
+    "id": "pearl-of-origin",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "primal-scepter",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "protectors-cuirass",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/protectors-cuirass.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1325.png"
+    }
+  },
+  {
+    "id": "pugilists-gauntlet",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/pugilists-gauntlet.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1113.png"
+    }
+  },
+  {
+    "id": "raging-claw",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "relentless-blade",
+    "category": "jungling",
+    "tier": "basic",
+    "cost": 700,
+    "icon": "assets/items/relentless-blade.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1523.png"
+    }
+  },
+  {
+    "id": "resilient-agate",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/resilient-agate.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1311.png"
+    }
+  },
+  {
+    "id": "revitalizing-crystal",
+    "category": "defense",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "sages-codex",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/sages-codex.png",
+    "effects": {
+      "magicPower": {
+        "flat": 60
+      },
+      "cooldownReduction": {
+        "flat": 7.5
+      }
+    },
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Bonificaciones transcritas de HoKStats; revisar con el parche vigente.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1214.png"
+    }
+  },
+  {
+    "id": "shattered-grail",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "sparkling-sapphire",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "spell-tome",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 275,
+    "icon": "assets/items/spell-tome.png",
+    "effects": {
+      "magicPower": {
+        "flat": 35
+      }
+    },
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Bonificación transcrita de HoKStats; revisar con el parche vigente.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1211.png"
+    }
+  },
+  {
+    "id": "stone-of-sorcery",
+    "category": "magical",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/stone-of-sorcery.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1224.png"
+    }
+  },
+  {
+    "id": "storm-sword",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 850,
+    "icon": "assets/items/storm-sword.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 75
+      }
+    },
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Bonificación transcrita de HoKStats; revisar con el parche vigente.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1121.png"
+    }
+  },
+  {
+    "id": "sunglow-striker",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 760,
+    "icon": "assets/items/sunglow-striker.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 35
+      },
+      "maxHealth": {
+        "flat": 450
+      }
+    },
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Bonificaciones transcritas de HoKStats; revisar con el parche vigente.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1122.png"
+    }
+  },
+  {
+    "id": "swiftstrike-lance",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/swiftstrike-lance.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 35
+      },
+      "attackSpeed": {
+        "flat": 15
+      }
+    },
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Bonificaciones transcritas de HoKStats; revisar con el parche vigente.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1129.png"
+    }
+  },
+  {
+    "id": "sword-of-glory",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 800,
+    "icon": "assets/items/default-equipment.svg",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional"
+    }
+  },
+  {
+    "id": "thunderclap-brand",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 820,
+    "icon": "assets/items/thunderclap-brand.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1116.png"
+    }
+  },
+  {
+    "id": "twinblades-of-destruction",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 760,
+    "icon": "assets/items/twinblades-of-destruction.png",
+    "effects": {
+      "attackSpeed": {
+        "flat": 15
+      },
+      "movementSpeed": {
+        "percent": 0.075
+      }
+    },
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Bonificaciones transcritas de la referencia comunitaria; revisar con el parche vigente.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1123.png"
+    }
+  },
+  {
+    "id": "vampiric-scythe",
+    "category": "physical",
+    "tier": "basic",
+    "cost": 300,
+    "icon": "assets/items/vampiric-scythe.png",
+    "effects": {},
+    "recipe": [],
+    "provenance": {
+      "source": "https://hokstats.gg/items",
+      "wikiImage": "",
+      "wikiSource": "",
+      "note": "Componente de receta; atributos pendientes de verificar.",
+      "status": "provisional",
+      "iconSource": "https://hokstats.gg/items/1114.png"
+    }
+  }
+]

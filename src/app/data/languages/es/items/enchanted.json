@@ -1,0 +1,34 @@
+{
+  "stormchaser-redemption": {
+    "name": "Guardián: Redención",
+    "passives": [
+      "Active - Rescue: Grants nearby allied heroes a shield that absorbs 680–1,800 damage for 3s. Cooldown: 60s."
+    ],
+    "description": "Grants shield that nullifies 600 to 1800 damage for 3 seconds to all allies within range",
+    "bonuses": "1200 Max Health and 10% Movement Speed"
+  },
+  "stormchaser-starspring": {
+    "name": "Guardián: Manantial Estelar",
+    "passives": [
+      "Active - Starburst: Links the wielder to a nearby allied hero; both recover 500–1,060 Health plus 20% of Health and 25% Mana over 5s. The link breaks if they move too far apart; attacking or taking damage from an enemy hero reduces recovery to 20%. Holds up to 2 charges, one restored every 50s. Cooldown: 5s."
+    ],
+    "description": "Restores allies HP and Mana",
+    "bonuses": "1200 Max Health and 10% Movement Speed"
+  },
+  "stormchaser-howl": {
+    "name": "Guardián: Aullido",
+    "passives": [
+      "Active - Rally: Gradually increases Movement Speed for allied heroes in range over 3s, up to 50%–260% for 5s; affected heroes share the increase with nearby allies without a boost. Attacking or taking damage from an enemy hero ends the effect. Cooldown: 100s."
+    ],
+    "description": "Increases movement speed of allies within range",
+    "bonuses": "1200 Max Health and 10% Movement Speed"
+  },
+  "stormchaser-radiance": {
+    "name": "Guardián: Resplandor",
+    "passives": [
+      "Active - Mirror Domain: Deals four instances of magical damage equal to 6% of current Health over 2s and slows by 50%; reveals enemies in brush. Cooldown: 60s; if no target is hit, 70% of the cooldown is restored."
+    ],
+    "description": "Grants Area damage and vision",
+    "bonuses": "1200 Max Health and 10% Movement Speed"
+  }
+}

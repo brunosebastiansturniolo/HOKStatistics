@@ -1,0 +1,823 @@
+<main class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#/" [attr.aria-label]="t('Forja home')">
+      <span class="brand-mark"><img src="assets/forja-emblem.svg" alt="" aria-hidden="true" /></span>
+      <span class="brand-copy"><strong>FORJA</strong><small>HONOR OF KINGS</small></span>
+    </a>
+
+    <div class="sidebar-label">{{ t('Workspace') }}</div>
+    <nav [attr.aria-label]="t('Main navigation')">
+      <button class="nav-link" [class.active]="currentView() === 'builder'" [attr.aria-current]="currentView() === 'builder' ? 'page' : null" type="button" (click)="showBuilder()"><span class="nav-icon">◈</span> {{ t('Constructor') }}</button>
+      <span class="nav-link nav-link-muted"><span class="nav-icon">♙</span> {{ t('Heroes') }} <small>{{ t('Coming soon') }}</small></span>
+      <button class="nav-link" [class.active]="currentView() === 'items'" [attr.aria-current]="currentView() === 'items' ? 'page' : null" type="button" (click)="showItemEditor()"><span class="nav-icon">▦</span> {{ t('Items') }}</button>
+      <button class="nav-link" [class.active]="currentView() === 'arcanas'" [attr.aria-current]="currentView() === 'arcanas' ? 'page' : null" type="button" (click)="showArcanaEditor()"><span class="nav-icon">✧</span> {{ t('Arcanas') }}</button>
+      <button class="nav-link" [class.active]="currentView() === 'calculations'" [attr.aria-current]="currentView() === 'calculations' ? 'page' : null" type="button" (click)="showCalculationProfiles()"><span class="nav-icon">∑</span> {{ t('Formulas') }}</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span class="local-indicator"></span>
+      <span><strong>{{ t('Local mode') }}</strong><small>{{ t('Saved in this browser') }}</small></span>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+    <div class="breadcrumb"><span>{{ currentView() === 'builder' ? t('Constructor') : currentView() === 'items' ? t('Items') : currentView() === 'arcanas' ? t('Arcanas') : t('Formulas') }}</span><span class="breadcrumb-slash">/</span><strong>{{ currentView() === 'builder' ? build().name : currentView() === 'items' ? t('Object editor') : currentView() === 'arcanas' ? t('Arcana editor') : t('Calculation profiles') }}</strong></div>
+      <div class="topbar-actions">
+        <span class="save-status"><span class="local-indicator"></span>{{ statusMessage() }}</span>
+        <div class="language-switch" role="group" [attr.aria-label]="t('Language')">
+          @for (locale of locales(); track locale.locale) {
+            <button type="button" [class.selected]="language() === locale.locale" [attr.aria-pressed]="language() === locale.locale" (click)="setLanguage(locale.locale)">{{ locale.locale }}</button>
+          }
+          <button class="add-language-button" type="button" [attr.aria-label]="t('Add language')" [title]="t('Add language')" (click)="openLanguageManager()">+</button>
+        </div>
+        <input #backupFile type="file" accept=".json,application/json" class="visually-hidden" data-testid="backup-import-file" (change)="importBackup($event)" />
+        <input #languageFile type="file" accept=".json,application/json" class="visually-hidden" (change)="importLanguage($event)" />
+        <button class="button button-quiet" type="button" (click)="backupFile.click()"><span>↑</span> {{ t('Import JSON') }}</button>
+        <button class="button button-primary" type="button" (click)="exportBackup()"><span>↓</span> {{ t('Export selected-language backup') }}</button>
+      </div>
+    </header>
+
+    @if (currentView() === 'builder') {
+    <div class="page-content">
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> {{ t('Builds · theory and strategy') }}</div>
+          <h1>{{ t('Equipment') }}</h1>
+          <p>{{ t('Build your set and see the real impact of every attribute.') }}</p>
+        </div>
+        <div class="build-label">
+          <label for="build-name">{{ t('BUILD NAME') }}</label>
+          <input id="build-name" [value]="build().name" (change)="renameBuild($event)" maxlength="48" />
+        </div>
+      </section>
+
+      <section class="hero-banner" [attr.aria-label]="t('SELECTED HERO')">
+        <div class="hero-avatar"><img [src]="heroIcon(activeHero)" alt="" aria-hidden="true" /><i>✦</i></div>
+        <div class="hero-copy">
+          <div class="hero-kicker">{{ t('SELECTED HERO') }} <span>·</span> {{ heroRole(activeHero) }}</div>
+          <h2>{{ heroName(activeHero) }}</h2>
+          <p>{{ t('Set base attributes to calculate each improvement accurately.') }}</p>
+        </div>
+        <div class="hero-controls">
+          <label for="hero-select">{{ t('HERO') }}</label>
+          <div class="hero-select-row">
+            <select id="hero-select" (change)="selectHero($event)">
+              @for (hero of catalog().heroes; track hero.id) {
+                <option [value]="hero.id" [selected]="hero.id === build().heroId">{{ heroName(hero) }}</option>
+              }
+            </select>
+            <button class="add-hero-button" type="button" data-testid="add-hero" [attr.aria-label]="t('Add hero')" [title]="t('Add hero')" (click)="startNewHero()">＋</button>
+          </div>
+          <button class="text-button" type="button" (click)="toggleBaseStats()">
+            {{ t(editingBaseStats() ? 'Close editor' : 'Edit base attributes') }} <span>↗</span>
+          </button>
+        </div>
+        <div class="hero-watermark" aria-hidden="true">FORJA</div>
+      </section>
+
+      <section class="calculation-profile-bar" data-testid="calculation-profile-control">
+        <div class="calculation-profile-copy"><strong>{{ t('Calculation behavior') }}</strong><small>{{ t('Choose a named calculation profile; the active profile applies to items and arcanas.') }}</small></div>
+        <label for="calculation-profile-select">{{ t('Calculation profile') }}</label>
+        <select id="calculation-profile-select" data-testid="calculation-profile-select" [value]="catalog().activeCalculationProfileId" (change)="setCalculationProfile($event)">
+          @for (profile of calculationProfiles; track profile.id) { <option [value]="profile.id">{{ calculationProfileName(profile) }}</option> }
+        </select>
+        <small class="calculation-profile-note">{{ t('The selected profile controls supported math options; formulas are not verified against the game.') }}</small>
+        <button class="calculation-profile-manage" type="button" (click)="showCalculationProfiles()">{{ t('Configure formulas') }} ↗</button>
+      </section>
+
+      @if (heroEditorOpen() && heroDraft(); as draft) {
+        <section class="panel hero-editor-panel" data-testid="hero-editor">
+          <div class="editor-form-heading">
+            <div><span class="section-index">＋</span><div><h2>{{ t('New hero') }}</h2><small>{{ t('Hero data is saved locally and included in JSON backups.') }}</small></div></div>
+            <button class="item-dialog-close" type="button" [attr.aria-label]="t('Cancel')" (click)="closeHeroEditor()">×</button>
+          </div>
+
+          <div class="editor-form-section">
+            <h3>{{ t('Hero information') }}</h3>
+            <label class="editor-field"><span>{{ t('Stable ID') }}</span><input type="text" autocomplete="off" [value]="draft.id" placeholder="new-hero" data-testid="hero-id" (input)="updateHeroId($event)" /><small>{{ t('Leave blank to generate an ID from the name.') }}</small></label>
+            <div class="editor-image-field">
+              <div class="editor-image-preview"><img [src]="draft.icon || 'assets/hero-portrait.svg'" [alt]="t('Hero image preview')" /></div>
+              <div class="editor-image-actions">
+                <strong>{{ t('Hero image') }}</strong>
+                <small>{{ t('Choose PNG, JPEG, WebP or SVG. Stored in this browser and included in backups (max. 512 KB).') }}</small>
+                @if (iconLoading()) { <small class="image-loading-status">{{ t('Reading image…') }}</small> }
+                <label class="button button-quiet upload-image-button" [attr.aria-disabled]="iconLoading()">↑ {{ t('Upload image') }}<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" [disabled]="iconLoading()" (change)="chooseHeroIcon($event)" data-testid="hero-image" /></label>
+                @if (draft.icon) { <button class="text-button" type="button" (click)="clearHeroIcon()">{{ t('Remove image') }}</button> }
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-form-section">
+            <h3>{{ t('Translations') }}</h3>
+            <p class="editor-helper">{{ t('Add a name for every language; the other text fields are optional.') }}</p>
+            <div class="editor-languages">
+              @for (locale of locales(); track locale.locale; let first = $first) {
+                <details class="editor-language-card" [open]="first || language() === locale.locale">
+                  <summary><span>{{ locale.languageName }}</span><small>{{ locale.locale }}</small></summary>
+                  <div class="editor-translation-fields">
+                    <label class="editor-field"><span>{{ t('Name') }} *</span><input type="text" [value]="heroTranslationValue(locale.locale, 'name')" [attr.data-testid]="'hero-name-' + locale.locale" (input)="updateHeroTranslation(locale.locale, 'name', $event)" /></label>
+                    <label class="editor-field"><span>{{ t('Role') }}</span><input type="text" [value]="heroTranslationValue(locale.locale, 'role')" [attr.data-testid]="'hero-role-' + locale.locale" (input)="updateHeroTranslation(locale.locale, 'role', $event)" /></label>
+                  </div>
+                </details>
+              }
+            </div>
+          </div>
+
+          <div class="editor-form-section">
+            <h3>{{ t('Base attributes') }}</h3>
+            <p class="editor-helper">{{ t('Enter the hero base attributes used by the build calculator.') }}</p>
+            <div class="hero-base-stat-grid">
+              @for (stat of statDefinitions; track stat.key) {
+                <label class="editor-field"><span>{{ t(stat.shortLabel) }}</span><input type="number" min="0" step="any" [value]="draft.baseStats[stat.key]" [attr.data-testid]="'hero-stat-' + stat.key" (change)="updateHeroBaseStat(stat.key, $event)" /></label>
+              }
+            </div>
+          </div>
+
+          <div class="editor-form-actions">
+            <button class="button button-quiet" type="button" (click)="closeHeroEditor()">{{ t('Cancel') }}</button>
+            <button class="button button-primary" type="button" data-testid="save-hero" [disabled]="iconLoading()" (click)="saveHero()">{{ t('Save hero') }}</button>
+          </div>
+        </section>
+      }
+
+      @if (editingBaseStats()) {
+        <section class="panel base-editor-panel">
+          <div class="base-editor-heading"><strong>{{ t('Edit base attributes for') }} {{ heroName(activeHero) }}</strong><small>{{ t('Adjust to match the current patch') }}</small></div>
+          <div class="base-editor-grid">
+            @for (stat of statDefinitions; track stat.key) {
+              <label class="base-input-row"><span>{{ t(stat.shortLabel) }}</span><input type="number" min="0" step="any" [value]="activeHero.baseStats[stat.key]" (change)="updateBaseStat(stat.key, $event)" /></label>
+            }
+          </div>
+        </section>
+      }
+
+      @if (errorMessage()) {
+        <div class="alert" role="alert">{{ errorMessage() }}</div>
+      }
+
+      <section class="panel arcana-panel" data-testid="arcana-loadout">
+        <div class="section-heading arcana-heading">
+          <div><span class="section-index">✧</span><h2>{{ t('Arcana loadout') }}</h2></div>
+          <button class="text-button" type="button" data-testid="manage-arcanas" (click)="showArcanaEditor()">{{ t('Manage arcanas') }} <span>↗</span></button>
+        </div>
+        <div class="category-tabs arcana-category-tabs" role="group" [attr.aria-label]="t('Filter arcanas by color')">
+          @for (category of arcanaCategories; track category.id) {
+            <button type="button" [class.selected]="arcanaCategoryFilter() === category.id" [style.--arcana-color]="category.color" [attr.data-category]="category.id" (click)="setArcanaCategory(category.id)">
+              {{ t(category.label) }} <small>{{ arcanaCategoryCount(category.id) }}/{{ category.slots }}</small>
+            </button>
+          }
+        </div>
+        @if (arcanasInCategory.length) {
+          <div class="arcana-list">
+            @for (arcana of arcanasInCategory; track arcana.id) {
+              <article class="arcana-card" [attr.data-testid]="'arcana-card-' + arcana.id">
+                <span class="arcana-icon" [style.--arcana-color]="arcanaCategoryColor(arcana.category)"><app-equipment-icon [item]="arcana" /></span>
+                <div class="arcana-copy">
+                  <strong>{{ arcanaName(arcana) }}</strong>
+                  <div class="arcana-effects">
+                    @for (effect of arcanaEffectSummaries(arcana); track effect.key) {
+                      <span>{{ effect.value }} {{ t(effect.label) }}</span>
+                    } @empty { <small>{{ t('No configured attribute effects.') }}</small> }
+                  </div>
+                </div>
+                <div class="arcana-quantity" [attr.aria-label]="t('Selected copies') + ': ' + arcanaSelectedCount(arcana.id)">
+                  <button type="button" [disabled]="arcanaSelectedCount(arcana.id) === 0" [attr.aria-label]="t('Remove') + ' ' + arcanaName(arcana)" (click)="removeArcanaFromBuild(arcana)">−</button>
+                  <strong>{{ arcanaSelectedCount(arcana.id) }}</strong>
+                  <button type="button" [disabled]="arcanaCategoryCount(arcana.category) >= arcanaCategorySlots(arcana.category)" [attr.aria-label]="t('Add') + ' ' + arcanaName(arcana)" (click)="addArcanaToBuild(arcana)">＋</button>
+                </div>
+                <button class="arcana-edit-link" type="button" [attr.aria-label]="t('Edit arcana') + ' ' + arcanaName(arcana)" (click)="editArcanaFromBuilder(arcana)">✎</button>
+              </article>
+            }
+          </div>
+        } @else {
+          <div class="arcana-empty">
+            <p>{{ t('No arcanas in this color yet.') }}</p>
+            <button class="button button-quiet" type="button" (click)="showArcanaEditor()">＋ {{ t('Create an arcana') }}</button>
+          </div>
+        }
+        <div class="arcana-summary">
+          <strong>{{ t('Arcana contribution') }}</strong>
+          @if (arcanaStatSummaries.length) {
+            <div class="arcana-summary-stats">
+              @for (stat of arcanaStatSummaries; track stat.key) {
+                <span>{{ t(stat.shortLabel) }} <b>+{{ formatNumber(stat.delta) }}{{ stat.unit }}</b> <small>→ {{ formatNumber(stat.total) }}{{ stat.unit }}</small></span>
+              }
+            </div>
+          } @else {
+            <small>{{ t('Select arcanas with configured effects to see their total.') }}</small>
+          }
+        </div>
+      </section>
+
+      <div class="builder-grid">
+        <div class="builder-column">
+          <section class="panel loadout-panel">
+            <div class="section-heading">
+              <div><span class="section-index">01</span><h2>{{ t('Your build') }}</h2></div>
+              <button class="text-button clear-button" type="button" (click)="clearBuild()">{{ t('Clear all') }} <span>×</span></button>
+            </div>
+            <div class="loadout-slots">
+              @for (item of loadoutSlots; track $index) {
+                @if (item) {
+                  <div class="loadout-slot filled">
+                    <button class="slot-select" type="button" (click)="selectItem(item.id)" [attr.aria-label]="t('Details for') + ' ' + itemName(item)">
+                      <span class="item-symbol"><app-equipment-icon [item]="item" /></span>
+                      <span class="slot-name">{{ itemName(item) }}</span>
+                    </button>
+                    <div class="slot-actions">
+                      <button class="slot-move" type="button" [disabled]="$index === 0" (click)="moveItem($index, -1)" [attr.aria-label]="itemName(item) + ' · ' + t('Move item before')" data-testid="move-item-up">↑</button>
+                      <button class="slot-move" type="button" [disabled]="$index === equippedItems.length - 1" (click)="moveItem($index, 1)" [attr.aria-label]="itemName(item) + ' · ' + t('Move item after')">↓</button>
+                      <button class="remove-slot" type="button" (click)="toggleItem(item)" [attr.aria-label]="t('Remove') + ' ' + itemName(item)">×</button>
+                    </div>
+                  </div>
+                } @else {
+                  <div class="loadout-slot empty"><span>＋</span><small>{{ t('free space') }}</small></div>
+                }
+              }
+            </div>
+            <div class="loadout-footer"><span>{{ equippedItems.length }} / 6 {{ t('slots occupied') }}</span><span>{{ t('Total cost') }} <strong>{{ formatNumber(totalCost) }}</strong></span></div>
+          </section>
+
+          <section class="panel inventory-panel">
+            <div class="section-heading inventory-heading">
+              <div><span class="section-index">02</span><h2>{{ t('Available equipment') }}</h2></div>
+              <span class="inventory-count">{{ filteredItems.length }} {{ t('objects') }}</span>
+            </div>
+            <div class="equipment-level-tabs" role="group" [attr.aria-label]="t('Equipment tier')">
+              @for (tier of equipmentTiers; track tier.id) {
+                <button type="button" [class.selected]="equipmentLevel() === tier.id" (click)="setEquipmentLevel(tier.id)">{{ t(tier.label) }}</button>
+              }
+            </div>
+            <div class="category-tabs" role="group" data-testid="item-category-tabs" [attr.aria-label]="t('Filter items by category')">
+              @for (category of categories; track category.id) {
+                <button type="button" [class.selected]="categoryFilter() === category.id" (click)="setCategory(category.id)">{{ categoryName(category.id) }}</button>
+              }
+            </div>
+
+            <div class="item-list">
+              @for (item of filteredItems; track item.id) {
+                <article class="item-card" [class.item-active]="selectedItemId() === item.id" [attr.data-testid]="'item-card-' + item.id">
+                  <button class="item-details" type="button" (click)="selectItem(item.id)" [attr.aria-label]="t('Details for') + ' ' + itemName(item)">
+                    <span class="item-symbol"><app-equipment-icon [item]="item" /></span>
+                    <span class="item-copy"><strong>{{ itemName(item) }}</strong><small>{{ categoryName(item.category) }} <span>·</span> {{ formatNumber(item.cost) }} {{ t('gold') }} @if (item.tier === 'basic') { <span>·</span> {{ t('ref.') }} }</small></span>
+                  </button>
+                  <div class="item-info">
+                    <div class="item-effect-tags">
+                      @for (effect of itemEffectSummaries(item); track effect.key) {
+                        <span [attr.data-testid]="'item-effect-' + item.id + '-' + effect.key">
+                          {{ effect.modifier }} {{ t(effect.label) }}{{ effect.isPercent ? ' (+' + formatNumber(effect.amount) + effect.unit + ')' : '' }}
+                        </span>
+                      }
+                      @if (!itemEffectSummaries(item).length) { <small class="unverified-stats">{{ t('Unverified stats') }}</small> }
+                    </div>
+                  </div>
+                  <button class="equip-button" type="button" [class.equipped]="isEquipped(item.id)" (click)="toggleItem(item)" [attr.aria-label]="(isEquipped(item.id) ? t('Remove') : t('Equip')) + ' ' + itemName(item)">
+                    {{ isEquipped(item.id) ? '✓' : '+' }}
+                  </button>
+                </article>
+              } @empty {
+                <div class="empty-inventory">{{ t('No items in this category.') }}</div>
+              }
+            </div>
+          </section>
+        </div>
+
+        <aside class="insights-column">
+          <section class="panel impact-panel" [class.impact-panel-empty]="!selectedItem">
+            <div class="section-heading impact-heading">
+              <div><span class="section-index">03</span><h2>{{ t('Object impact') }}</h2></div>
+              @if (selectedItem) { <button class="text-button edit-selected-button" type="button" data-testid="edit-selected-item" (click)="editSelectedItem()">{{ t('Edit item') }} <span>↗</span></button> }
+            </div>
+            @if (selectedItem) {
+              <div class="impact-content" [class.has-recipe]="recipeComponents(selectedItem).length || upgradesFor(selectedItem).length">
+                @if (recipeComponents(selectedItem).length || upgradesFor(selectedItem).length) {
+                  <div class="recipe-column">
+                    @if (recipeComponents(selectedItem).length) {
+                      <div class="recipe-relations">
+                        <strong>{{ t('Recipe') }}</strong>
+                        <div class="recipe-tree">
+                          <div class="recipe-root"><span class="item-symbol"><app-equipment-icon [item]="selectedItem" /></span><strong>{{ itemName(selectedItem) }}</strong><small>{{ formatNumber(selectedItem.cost) }} {{ t('gold') }}</small></div>
+                          <div class="recipe-branches">
+                            @for (component of recipeComponents(selectedItem); track $index) {
+                              <button class="recipe-node" type="button" (click)="selectItem(component.id)">
+                                <span class="item-symbol"><app-equipment-icon [item]="component" /></span><strong>{{ itemName(component) }}</strong><small>{{ formatNumber(component.cost) }} {{ t('gold') }}</small>
+                              </button>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    }
+                    @if (upgradesFor(selectedItem).length) {
+                      <div class="recipe-relations">
+                        <strong>{{ t('Used to build') }}</strong>
+                        <div class="upgrade-list">
+                          @for (upgrade of upgradesFor(selectedItem); track upgrade.id) {
+                            <button type="button" (click)="selectItem(upgrade.id)">{{ itemName(upgrade) }} <span>›</span></button>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                }
+                <div class="impact-details">
+                  <div class="impact-item">
+                    <span class="item-symbol impact-symbol"><app-equipment-icon [item]="selectedItem" /></span>
+                    <div><strong>{{ itemName(selectedItem) }}</strong><small>{{ categoryName(selectedItem.category) }}</small></div>
+                  </div>
+                  @if (itemEffectSummaries(selectedItem).length) {
+                    <div class="object-effect-list" data-testid="object-effect-list">
+                      @for (effect of itemEffectSummaries(selectedItem); track effect.key) {
+                        <div class="object-effect" [attr.data-testid]="'object-effect-' + effect.key">
+                          <div class="object-effect-copy">
+                            <strong>{{ effect.modifier }} {{ t(effect.label) }}</strong>
+                            @if (effect.isPercent) {
+                              <small class="effect-calculation">{{ effect.formula }}</small>
+                              <small>{{ t('Resulting value') }}: {{ formatNumber(effect.after) }}{{ effect.unit }}</small>
+                            } @else if (effect.unit === '%') {
+                              <small>{{ t('Current value') }}: {{ formatNumber(effect.before) }}% → {{ formatNumber(effect.after) }}%</small>
+                            }
+                          </div>
+                          @if (effect.isPercent) { <span class="object-effect-delta">+{{ formatNumber(effect.amount) }}{{ effect.unit }}</span> }
+                        </div>
+                      }
+                    </div>
+                    <p class="calculation-note">{{ t('The current estimate uses the base value plus flat bonuses. The official documentation found does not confirm this stacking rule.') }}</p>
+                  } @else {
+                    <p class="unverified-detail">{{ t('This component is in the catalog, but its stats have not been verified. It will not be included in calculations until they are added.') }}</p>
+                  }
+                  @if (itemDescription(selectedItem); as description) { <p class="detail-description">{{ description }}</p> }
+                  @if (itemWikiBonuses(selectedItem); as bonuses) { <p class="detail-bonuses"><strong>{{ t('Bonuses from the wiki table:') }}</strong> {{ bonuses }}</p> }
+                  @if (localizedPassives(selectedItem).length) {
+                    <ul class="detail-passives">
+                      @for (passive of localizedPassives(selectedItem); track $index) { <li>{{ passive }}</li> }
+                    </ul>
+                    <button class="item-detail-button" type="button" (click)="openItemDetails()">{{ t('See details') }} <span>↗</span></button>
+                  }
+                  @if (selectedItem.tier === 'basic') {
+                    <p class="detail-note">{{ t('Community reference price; check it in the current client.') }} {{ itemNote(selectedItem) }}</p>
+                  } @else if (itemNote(selectedItem); as note) { <p class="detail-note">{{ note }}</p> }
+                  <div class="detail-sources">
+                    @if (selectedItem.provenance?.source) { <a [href]="selectedItem.provenance?.source" target="_blank" rel="noreferrer">{{ t('Item source') }} ↗</a> }
+                    @if (selectedItem.provenance?.iconSource) { <a [href]="selectedItem.provenance?.iconSource" target="_blank" rel="noreferrer">{{ t('Icon source') }} ↗</a> }
+                    @if (selectedItem.provenance?.wikiSource) { <a [href]="selectedItem.provenance?.wikiSource" target="_blank" rel="noreferrer">{{ t('Equipment table') }} ↗</a> }
+                  </div>
+                </div>
+              </div>
+            } @else {
+              <div class="empty-impact" data-testid="empty-impact">
+                <span class="empty-impact-icon" aria-hidden="true">!</span>
+                <p>{{ t('Select equipment') }}</p>
+              </div>
+            }
+          </section>
+        </aside>
+      </div>
+
+      <section class="panel progression-panel" aria-labelledby="progression-title">
+        <div class="section-heading progression-heading">
+          <div><span class="section-index">04</span><h2 id="progression-title">{{ t('Progression by order') }}</h2></div>
+          <span class="inventory-count">{{ equippedItems.length }} {{ t('steps') }}</span>
+        </div>
+        @if (itemProgression.length) {
+          <div class="progression-start">
+            <div class="progression-stage-title"><span>0</span><div><strong>{{ t('Start') }} · {{ heroName(activeHero) }}</strong><small>{{ t('Base stats + selected arcanas, no items') }}</small></div></div>
+            <div class="progression-stats">
+              @for (stat of statSummaries; track stat.key) {
+                <span>{{ t(stat.shortLabel) }} <strong>{{ formatNumber(stat.base) }}{{ stat.unit }}</strong></span>
+              }
+            </div>
+          </div>
+          <ol class="progression-list">
+            @for (step of itemProgression; track step.item.id) {
+              <li class="progression-step" data-testid="progression-step">
+                <div class="progression-stage-title">
+                  <span>{{ step.position }}</span>
+                  <span class="item-symbol"><app-equipment-icon [item]="step.item" /></span>
+                  <div><strong>{{ itemName(step.item) }}</strong><small>{{ t('After equipping this item') }}</small></div>
+                </div>
+                <div class="progression-changes">
+                  @for (change of step.changes; track change.key) {
+                    <div class="progression-change">
+                      <span>{{ t(change.shortLabel) }}</span>
+                      <strong [class.negative]="change.delta < 0">{{ change.delta > 0 ? '+' : '' }}{{ formatNumber(change.delta) }}{{ change.unit }}</strong>
+                      <small>{{ t('Final total:') }} {{ formatNumber(change.total) }}{{ change.unit }}</small>
+                    </div>
+                  }
+                </div>
+              </li>
+            }
+          </ol>
+          <p class="progression-note">{{ t('Each contribution is calculated using the previous items. With the current cumulative effects, changing the order changes each step contribution, but not the final total.') }}</p>
+        } @else {
+          <p class="progression-empty">{{ t('Equip an item to see how it improves') }} {{ heroName(activeHero) }} {{ t('and the result at each step.') }}</p>
+        }
+      </section>
+
+      <footer class="page-footer"><span>{{ t('Changes are saved automatically in this browser.') }}</span><span>{{ t('Icons linked from HoKStats and the community wiki; components without a verified image use initials.') }}</span></footer>
+    </div>
+    } @else if (currentView() === 'items') {
+      <div class="page-content item-editor-page" data-testid="item-editor">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> {{ t('Catalog editor') }}</div>
+            <h1>{{ t('Object editor') }}</h1>
+            <p>{{ t('Create and edit object data, images, translations, attributes and recipes.') }}</p>
+          </div>
+          <button class="button button-quiet" type="button" (click)="showBuilder()">← {{ t('Back to builder') }}</button>
+        </section>
+
+        @if (errorMessage()) { <div class="alert" role="alert">{{ errorMessage() }}</div> }
+
+        <div class="item-editor-layout">
+          <aside class="panel editor-library-panel">
+            <div class="section-heading editor-library-heading">
+              <div><span class="section-index">01</span><h2>{{ t('Catalog items') }}</h2></div>
+              <button class="button button-primary" type="button" data-testid="new-item" (click)="startNewItem()">＋ {{ t('New item') }}</button>
+            </div>
+            <p class="editor-helper">{{ t('Choose an object to edit, or create a new one.') }}</p>
+            <div class="editor-item-list">
+              @for (item of editorItems; track item.id) {
+                <button class="editor-item-row" [class.selected]="editingItemId() === item.id" type="button" [attr.data-testid]="'editor-item-' + item.id" (click)="editCatalogItem(item)">
+                  <span class="item-symbol"><app-equipment-icon [item]="item" /></span>
+                  <span class="editor-item-copy"><strong>{{ itemName(item) }}</strong><small>{{ categoryName(item.category) }} · {{ t(equipmentTiers.find((tier) => tier.id === item.tier)?.label ?? item.tier) }}</small></span>
+                  <span class="editor-item-arrow">›</span>
+                </button>
+              }
+            </div>
+            <div class="tier-manager" data-testid="tier-manager">
+              <h3>{{ t('Manage sections') }}</h3>
+              <p class="editor-helper">{{ t('Create your own equipment sections; choose a section when editing an item.') }}</p>
+              <div class="tier-manager-list">
+                @for (tier of equipmentTiers; track tier.id) {
+                  <div class="tier-manager-row"><span>{{ t(tier.label) }}</span>@if (tier.id.startsWith('custom-')) { <button type="button" class="tier-delete-button" [attr.aria-label]="t('Delete section') + ' ' + t(tier.label)" (click)="removeEquipmentTier(tier.id)">×</button> }</div>
+                }
+              </div>
+              <div class="tier-manager-fields">
+                @for (locale of locales(); track locale.locale) {
+                  <label class="editor-field"><span>{{ t('Section name') }} · {{ locale.languageName }}</span><input type="text" [attr.data-testid]="'tier-name-' + locale.locale" [value]="tierTranslationValue(locale.locale)" (input)="updateTierTranslation(locale.locale, $event)" /></label>
+                }
+              </div>
+              <label class="tier-option"><input type="checkbox" [checked]="tierDraftAllowsRecipe()" (change)="updateTierOption('allowsRecipe', $event)" /><span>{{ t('Items in this section can have recipes') }}</span></label>
+              <label class="tier-option"><input type="checkbox" [checked]="tierDraftRecipeComponent()" (change)="updateTierOption('recipeComponent', $event)" /><span>{{ t('Items in this section can be recipe components') }}</span></label>
+              <button class="button button-quiet tier-add-button" type="button" data-testid="add-tier" (click)="addEquipmentTier()">＋ {{ t('Add section') }}</button>
+            </div>
+          </aside>
+
+          <section class="panel item-form-panel">
+            @if (editorDraft(); as draft) {
+              <div class="editor-form-heading">
+                <div><span class="section-index">02</span><div><h2>{{ t(isNewEditorItem ? 'New item' : 'Edit item') }}</h2><small>{{ t('Changes are stored locally and included in the JSON backup.') }}</small></div></div>
+                @if (!isNewEditorItem) { <button class="editor-delete-button" type="button" (click)="confirmDeleteItem() && deleteEditorItem()">{{ t('Delete item') }}</button> }
+              </div>
+
+              <div class="editor-form-section">
+                <h3>{{ t('Item information') }}</h3>
+                <div class="editor-main-grid">
+                  @if (isNewEditorItem) {
+                    <label class="editor-field"><span>{{ t('Stable ID') }}</span><input type="text" autocomplete="off" [value]="draft.id" placeholder="shadow-ripper" data-testid="item-id" (input)="updateEditorField('id', $event)" /><small>{{ t('Leave blank to generate an ID from the name.') }}</small></label>
+                  } @else {
+                    <label class="editor-field"><span>{{ t('Stable ID') }}</span><input type="text" [value]="draft.id" readonly /></label>
+                  }
+                  <label class="editor-field"><span>{{ t('Category') }}</span><select [value]="draft.category" data-testid="item-category" (change)="updateEditorField('category', $event)">@for (category of categories; track category.id) { <option [value]="category.id">{{ categoryName(category.id) }}</option> }</select></label>
+                  <label class="editor-field"><span>{{ t('Item type') }}</span><select [value]="draft.tier" data-testid="item-tier" (change)="updateEditorField('tier', $event)">@for (tier of equipmentTiers; track tier.id) { <option [value]="tier.id">{{ t(tier.label) }}</option> }</select><small>{{ t('Basic objects have no recipe; other levels can use components.') }}</small></label>
+                  <label class="editor-field"><span>{{ t('Price') }} · {{ t('gold') }}</span><input type="number" min="0" step="1" [value]="draft.cost" data-testid="item-cost" (input)="updateEditorField('cost', $event)" /></label>
+                </div>
+
+                <div class="editor-image-field">
+                  <div class="editor-image-preview">@if (draft.icon) { <img [src]="draft.icon" [alt]="t('Item image preview')" /> } @else { <span>▦</span> }</div>
+                  <div class="editor-image-actions">
+                    <strong>{{ t('Object image') }}</strong>
+                    <small>{{ t('Choose PNG, JPEG, WebP or SVG. Stored in this browser and included in backups (max. 512 KB).') }}</small>
+                    @if (iconLoading()) { <small class="image-loading-status">{{ t('Reading image…') }}</small> }
+                    <label class="button button-quiet upload-image-button" [attr.aria-disabled]="iconLoading()">↑ {{ t('Upload image') }}<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" [disabled]="iconLoading()" (change)="chooseItemIcon($event)" data-testid="item-image" /></label>
+                    @if (draft.icon) { <button class="text-button" type="button" (click)="clearEditorIcon()">{{ t('Remove image') }}</button> }
+                  </div>
+                </div>
+              </div>
+
+              <div class="editor-form-section">
+                <h3>{{ t('Translations') }}</h3>
+                <p class="editor-helper">{{ t('Add a name for every language; the other text fields are optional.') }}</p>
+                <div class="editor-languages">
+                  @for (locale of locales(); track locale.locale; let first = $first) {
+                    <details class="editor-language-card" [open]="first || language() === locale.locale">
+                      <summary><span>{{ locale.languageName }}</span><small>{{ locale.locale }}</small></summary>
+                      <div class="editor-translation-fields">
+                        <label class="editor-field"><span>{{ t('Name') }} *</span><input type="text" [value]="editorTranslationValue(locale.locale, 'name')" [attr.data-testid]="'item-name-' + locale.locale" (input)="updateEditorTranslation(locale.locale, 'name', $event)" /></label>
+                        <label class="editor-field"><span>{{ t('Description') }}</span><textarea rows="2" [value]="editorTranslationValue(locale.locale, 'description')" (input)="updateEditorTranslation(locale.locale, 'description', $event)"></textarea></label>
+                        <label class="editor-field"><span>{{ t('Bonuses text') }}</span><textarea rows="2" [value]="editorTranslationValue(locale.locale, 'bonuses')" (input)="updateEditorTranslation(locale.locale, 'bonuses', $event)"></textarea></label>
+                        <label class="editor-field"><span>{{ t('Passives') }}</span><textarea rows="3" [value]="editorTranslationValue(locale.locale, 'passives')" [placeholder]="t('One passive per line')" (input)="updateEditorTranslation(locale.locale, 'passives', $event)"></textarea></label>
+                        <label class="editor-field"><span>{{ t('Additional note') }}</span><textarea rows="2" [value]="editorTranslationValue(locale.locale, 'note')" (input)="updateEditorTranslation(locale.locale, 'note', $event)"></textarea></label>
+                      </div>
+                    </details>
+                  }
+                </div>
+              </div>
+
+              <div class="editor-form-section">
+                <h3>{{ t('Attribute effects') }}</h3>
+                <p class="editor-helper">{{ t('Leave a value empty if this object does not change that attribute. Percent values are entered as percentages.') }}</p>
+                <div class="editor-effect-table">
+                  <div class="editor-effect-header"><span>{{ t('Attribute') }}</span><span>{{ t('Flat value') }}</span><span>{{ t('Percent (%)') }}</span></div>
+                  @for (stat of statDefinitions; track stat.key) {
+                    <div class="editor-effect-row">
+                      <span>{{ t(stat.label) }}</span>
+                      <input type="number" step="any" [attr.aria-label]="t(stat.label) + ' · ' + t('Flat value')" [value]="draft.effects[stat.key]?.flat ?? ''" (input)="updateEditorEffect(stat.key, 'flat', $event)" />
+                      <input type="number" step="any" [attr.aria-label]="t(stat.label) + ' · ' + t('Percent (%)')" [value]="editorPercentValue(stat.key)" (input)="updateEditorEffect(stat.key, 'percent', $event)" />
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="editor-form-section">
+                <h3>{{ t('Recipe components') }}</h3>
+                @if (!tierAllowsRecipe(draft.tier)) {
+                  <p class="editor-helper">{{ t('This item level does not support recipes.') }}</p>
+                } @else {
+                  <p class="editor-helper">{{ t('Select the objects that compose this item.') }}</p>
+                  <label class="editor-field recipe-search"><span>{{ t('Search components') }}</span><input type="search" [value]="recipeSearch()" (input)="updateRecipeSearch($event)" /></label>
+                  <div class="recipe-component-list">
+                    @for (component of recipeCandidates; track component.id) {
+                      <label class="recipe-component-option"><input type="checkbox" [checked]="draft.recipe.includes(component.id)" (change)="toggleEditorRecipe(component.id, $event)" /><span class="item-symbol"><app-equipment-icon [item]="component" /></span><span><strong>{{ itemName(component) }}</strong><small>{{ categoryName(component.category) }} · {{ formatNumber(component.cost) }} {{ t('gold') }}</small></span></label>
+                    } @empty { <p class="editor-helper">{{ t('No matching components.') }}</p> }
+                  </div>
+                }
+              </div>
+
+              <div class="editor-form-section">
+                <h3>{{ t('Source and verification') }}</h3>
+                <div class="editor-main-grid">
+                  <label class="editor-field"><span>{{ t('Source URL') }}</span><input type="url" [value]="draft.source" (input)="updateEditorField('source', $event)" /></label>
+                  <label class="editor-field"><span>{{ t('Data status') }}</span><input type="text" [value]="draft.status" (input)="updateEditorField('status', $event)" /></label>
+                </div>
+                <label class="editor-field"><span>{{ t('Shared data note') }}</span><textarea rows="2" [value]="draft.note" (input)="updateEditorField('note', $event)"></textarea></label>
+              </div>
+
+              <div class="editor-form-actions">
+                <button class="button button-quiet" type="button" (click)="closeItemForm()">{{ t('Cancel') }}</button>
+                <button class="button button-primary" type="button" data-testid="save-item" [disabled]="iconLoading()" (click)="saveEditorItem()">{{ t('Save item') }}</button>
+              </div>
+            } @else {
+              <div class="editor-empty-state"><span class="empty-impact-icon">✎</span><h2>{{ t('Choose an item to edit') }}</h2><p>{{ t('Select an object from the list or create a new one.') }}</p><button class="button button-primary" type="button" (click)="startNewItem()">＋ {{ t('New item') }}</button></div>
+            }
+          </section>
+        </div>
+      </div>
+    } @else if (currentView() === 'arcanas') {
+      <div class="page-content item-editor-page arcana-editor-page" data-testid="arcana-editor">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> {{ t('Catalog editor') }}</div>
+            <h1>{{ t('Arcana editor') }}</h1>
+            <p>{{ t('Create and edit arcanas, their colors, images, translations and attribute effects.') }}</p>
+          </div>
+          <button class="button button-quiet" type="button" (click)="showBuilder()">← {{ t('Back to builder') }}</button>
+        </section>
+
+        @if (errorMessage()) { <div class="alert" role="alert">{{ errorMessage() }}</div> }
+
+        <div class="item-editor-layout">
+          <aside class="panel editor-library-panel">
+            <div class="section-heading editor-library-heading">
+              <div><span class="section-index">01</span><h2>{{ t('Arcana catalog') }}</h2></div>
+              <button class="button button-primary" type="button" data-testid="new-arcana" (click)="startNewArcana()">＋ {{ t('New arcana') }}</button>
+            </div>
+            <p class="editor-helper">{{ t('Arcana records, translations and effects are included in the full JSON backup.') }}</p>
+            <div class="editor-item-list">
+              @for (arcana of editorArcanas; track arcana.id) {
+                <button class="editor-item-row" [class.selected]="editingArcanaId() === arcana.id" type="button" [attr.data-testid]="'editor-arcana-' + arcana.id" (click)="editCatalogArcana(arcana)">
+                  <span class="arcana-icon editor-arcana-icon" [style.--arcana-color]="arcanaCategoryColor(arcana.category)"><app-equipment-icon [item]="arcana" /></span>
+                  <span class="editor-item-copy"><strong>{{ arcanaName(arcana) }}</strong><small>{{ t(arcanaCategories.find((category) => category.id === arcana.category)?.label ?? arcana.category) }}</small></span>
+                  <span class="editor-item-arrow">›</span>
+                </button>
+              } @empty {
+                <p class="editor-helper arcana-catalog-empty">{{ t('No arcanas yet. Create the first one from this screen.') }}</p>
+              }
+            </div>
+            <div class="tier-manager" data-testid="arcana-category-config">
+              <h3>{{ t('Arcana color configuration') }}</h3>
+              <p class="editor-helper">{{ t('Edit category IDs, names, colors and slot limits in catalog-rules.json; they are also included in JSON backups.') }}</p>
+              <div class="tier-manager-list">
+                @for (category of arcanaCategories; track category.id) {
+                  <div class="tier-manager-row"><span class="arcana-color-dot" [style.--arcana-color]="category.color"></span><span>{{ t(category.label) }}</span><small>{{ category.slots }} {{ t('slots') }}</small></div>
+                }
+              </div>
+            </div>
+          </aside>
+
+          <section class="panel item-form-panel arcana-form-panel">
+            @if (arcanaDraft(); as draft) {
+              <div class="editor-form-heading">
+                <div><span class="section-index">02</span><div><h2>{{ t(isNewEditorArcana ? 'New arcana' : 'Edit arcana') }}</h2><small>{{ t('Changes are stored locally and included in the JSON backup.') }}</small></div></div>
+                @if (!isNewEditorArcana) { <button class="editor-delete-button" type="button" (click)="confirmDeleteArcana() && deleteEditorArcana()">{{ t('Delete arcana') }}</button> }
+              </div>
+
+              <div class="editor-form-section">
+                <h3>{{ t('Arcana information') }}</h3>
+                <div class="editor-main-grid">
+                  @if (isNewEditorArcana) {
+                    <label class="editor-field"><span>{{ t('Stable ID') }}</span><input type="text" autocomplete="off" [value]="draft.id" placeholder="red-physical-attack" data-testid="arcana-id" (input)="updateArcanaEditorField('id', $event)" /><small>{{ t('Leave blank to generate an ID from the name.') }}</small></label>
+                  } @else {
+                    <label class="editor-field"><span>{{ t('Stable ID') }}</span><input type="text" [value]="draft.id" readonly /></label>
+                  }
+                  <label class="editor-field"><span>{{ t('Arcana color') }}</span><select [value]="draft.category" data-testid="arcana-category" (change)="updateArcanaEditorField('category', $event)">@for (category of arcanaCategories; track category.id) { <option [value]="category.id">{{ t(category.label) }}</option> }</select></label>
+                </div>
+                <div class="editor-image-field">
+                  <div class="editor-image-preview">@if (draft.icon) { <img [src]="draft.icon" [alt]="t('Arcana image preview')" /> } @else { <span>✧</span> }</div>
+                  <div class="editor-image-actions">
+                    <strong>{{ t('Arcana image') }}</strong>
+                    <small>{{ t('Choose PNG, JPEG, WebP or SVG. Stored in this browser and included in backups (max. 512 KB).') }}</small>
+                    @if (iconLoading()) { <small class="image-loading-status">{{ t('Reading image…') }}</small> }
+                    <label class="button button-quiet upload-image-button" [attr.aria-disabled]="iconLoading()">↑ {{ t('Upload image') }}<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" [disabled]="iconLoading()" (change)="chooseArcanaIcon($event)" data-testid="arcana-image" /></label>
+                    @if (draft.icon) { <button class="text-button" type="button" (click)="clearArcanaIcon()">{{ t('Remove image') }}</button> }
+                  </div>
+                </div>
+              </div>
+
+              <div class="editor-form-section">
+                <h3>{{ t('Translations') }}</h3>
+                <p class="editor-helper">{{ t('Add a name for every language; the other text fields are optional.') }}</p>
+                <div class="editor-languages">
+                  @for (locale of locales(); track locale.locale; let first = $first) {
+                    <details class="editor-language-card" [open]="first || language() === locale.locale">
+                      <summary><span>{{ locale.languageName }}</span><small>{{ locale.locale }}</small></summary>
+                      <div class="editor-translation-fields">
+                        <label class="editor-field"><span>{{ t('Name') }} *</span><input type="text" [value]="arcanaTranslationValue(locale.locale, 'name')" [attr.data-testid]="'arcana-name-' + locale.locale" (input)="updateArcanaTranslation(locale.locale, 'name', $event)" /></label>
+                        <label class="editor-field"><span>{{ t('Description') }}</span><textarea rows="2" [value]="arcanaTranslationValue(locale.locale, 'description')" (input)="updateArcanaTranslation(locale.locale, 'description', $event)"></textarea></label>
+                      </div>
+                    </details>
+                  }
+                </div>
+              </div>
+
+              <div class="editor-form-section">
+                <h3>{{ t('Attribute effects') }}</h3>
+                <p class="editor-helper">{{ t('Enter flat bonuses and percent values independently; a percent such as 5 is stored as 0.05.') }}</p>
+                <div class="editor-effect-table">
+                  <div class="editor-effect-header"><span>{{ t('Attribute') }}</span><span>{{ t('Flat value') }}</span><span>{{ t('Percent (%)') }}</span></div>
+                  @for (stat of statDefinitions; track stat.key) {
+                    <div class="editor-effect-row">
+                      <span>{{ t(stat.label) }}</span>
+                      <input type="number" step="any" [attr.aria-label]="t(stat.label) + ' · ' + t('Flat value')" [attr.data-testid]="'arcana-effect-flat-' + stat.key" [value]="draft.effects[stat.key]?.flat ?? ''" (input)="updateArcanaEffect(stat.key, 'flat', $event)" />
+                      <input type="number" step="any" [attr.aria-label]="t(stat.label) + ' · ' + t('Percent (%)')" [attr.data-testid]="'arcana-effect-percent-' + stat.key" [value]="arcanaEditorPercentValue(stat.key)" (input)="updateArcanaEffect(stat.key, 'percent', $event)" />
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="editor-form-section">
+                <h3>{{ t('Source and verification') }}</h3>
+                <div class="editor-main-grid">
+                  <label class="editor-field"><span>{{ t('Source URL') }}</span><input type="url" [value]="draft.source" (input)="updateArcanaEditorField('source', $event)" /></label>
+                  <label class="editor-field"><span>{{ t('Data status') }}</span><input type="text" [value]="draft.status" (input)="updateArcanaEditorField('status', $event)" /></label>
+                </div>
+                <label class="editor-field"><span>{{ t('Shared data note') }}</span><textarea rows="2" [value]="draft.note" (input)="updateArcanaEditorField('note', $event)"></textarea></label>
+              </div>
+
+              <div class="editor-form-actions">
+                <button class="button button-quiet" type="button" (click)="showBuilder()">{{ t('Cancel') }}</button>
+                <button class="button button-primary" type="button" data-testid="save-arcana" [disabled]="iconLoading()" (click)="saveEditorArcana()">{{ t('Save arcana') }}</button>
+              </div>
+            } @else {
+              <div class="editor-empty-state"><span class="empty-impact-icon">✧</span><h2>{{ t('Choose an arcana to edit') }}</h2><p>{{ t('Select an arcana from the list or create a new one.') }}</p><button class="button button-primary" type="button" (click)="startNewArcana()">＋ {{ t('New arcana') }}</button></div>
+            }
+          </section>
+        </div>
+      </div>
+    } @else {
+      <div class="page-content calculation-profile-page" data-testid="calculation-profiles-page">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> {{ t('Configurable calculation') }}</div>
+            <h1>{{ t('Calculation profiles') }}</h1>
+            <p>{{ t('Build named strategies and compare possible attribute formulas without changing application code.') }}</p>
+          </div>
+          <div class="calculation-page-actions">
+            <button class="button button-quiet" type="button" data-testid="export-calculation-profiles" (click)="exportCalculationProfiles()">↓ {{ t('Export profiles') }}</button>
+            <button class="button button-quiet" type="button" (click)="showBuilder()">← {{ t('Back to builder') }}</button>
+          </div>
+        </section>
+
+        @if (errorMessage()) { <div class="alert" role="alert">{{ errorMessage() }}</div> }
+
+        <section class="panel calculation-profile-manager" data-testid="calculation-profile-manager">
+          <div class="calculation-manager-heading">
+            <div><span class="section-index">01</span><div><h2>{{ t('Strategy profiles') }}</h2><small>{{ t('Save alternative hypotheses as separate profiles; the active one affects the build.') }}</small></div></div>
+            <div class="calculation-manager-actions">
+              <button class="button button-quiet" type="button" (click)="startNewCalculationProfile()">＋ {{ t('New profile') }}</button>
+              <button class="button button-quiet" type="button" (click)="exportCalculationProfiles()">↓ {{ t('Export profiles') }}</button>
+            </div>
+          </div>
+
+          <div class="calculation-profile-selectors">
+            <label class="editor-field"><span>{{ t('Active calculation profile') }}</span>
+              <select data-testid="active-calculation-profile" [value]="catalog().activeCalculationProfileId" (change)="setCalculationProfile($event)">
+                @for (profile of calculationProfiles; track profile.id) { <option [value]="profile.id">{{ calculationProfileName(profile) }}</option> }
+              </select>
+            </label>
+            <label class="editor-field"><span>{{ t('Profile to edit') }}</span>
+              <select data-testid="edit-calculation-profile" [value]="editingCalculationProfileId() ?? ''" (change)="selectCalculationProfileForEditing($event)">
+                @for (profile of calculationProfiles; track profile.id) { <option [value]="profile.id">{{ calculationProfileName(profile) }}</option> }
+                @if (editingCalculationProfileId() === null) { <option value="" selected>{{ t('New profile') }}</option> }
+              </select>
+            </label>
+          </div>
+
+          <div class="calculation-warning" role="note"><strong>!</strong><p>{{ t('These are configurable hypotheses only. Public sources reviewed do not confirm the game stacking formulas; record and compare observations before treating a profile as accurate.') }}</p></div>
+
+          @if (calculationProfileDraft(); as draft) {
+            <div class="calculation-profile-form" data-testid="calculation-profile-form">
+              <div class="editor-form-heading">
+                <div><span class="section-index">02</span><div><h2>{{ t(editingCalculationProfileId() ? 'Edit profile' : 'New profile') }}</h2><small>{{ t('Changes save to this browser and are included in the full workspace backup.') }}</small></div></div>
+                @if (editingCalculationProfileId() && calculationProfiles.length > 1) { <button class="editor-delete-button" type="button" data-testid="delete-calculation-profile" (click)="deleteCalculationProfile()">{{ t('Delete profile') }}</button> }
+              </div>
+
+              <div class="editor-main-grid calculation-profile-identity">
+                <label class="editor-field"><span>{{ t('Stable ID') }}</span><input type="text" [value]="draft.id" [readonly]="editingCalculationProfileId() !== null" placeholder="movement-base-test" data-testid="calculation-profile-id" (input)="updateCalculationProfileField('id', $event)" /><small>{{ t('The ID remains stable once saved; leave blank to generate it from the name.') }}</small></label>
+                <label class="editor-field"><span>{{ t('Profile name') }}</span><input type="text" [value]="draft.label" data-testid="calculation-profile-name" (input)="updateCalculationProfileField('label', $event)" /></label>
+              </div>
+
+              <div class="calculation-rule-heading"><div><h3>{{ t('Rules by attribute') }}</h3><p>{{ t('Attributes not explicitly defined use the default supported behavior shown here.') }}</p></div></div>
+              <div class="calculation-rule-list">
+                @for (stat of statDefinitions; track stat.key) {
+                  <article class="calculation-rule-card" [attr.data-testid]="'calculation-rule-' + stat.key">
+                    <div class="calculation-rule-title"><strong>{{ t(stat.label) }}</strong><small>{{ calculationFormulaPreview(stat.key) }}</small></div>
+                    <label class="editor-field"><span>{{ t('Percent basis') }}</span><select [attr.data-testid]="'rule-basis-' + stat.key" [value]="calculationRule(stat.key).percentBasis" (change)="updateCalculationRule(stat.key, 'percentBasis', $event)"><option value="base">{{ t('Hero base') }}</option><option value="base-plus-flat">{{ t('Base plus flat bonuses') }}</option></select></label>
+                    <label class="editor-field"><span>{{ t('Percent stacking') }}</span><select [attr.data-testid]="'rule-aggregation-' + stat.key" [value]="calculationRule(stat.key).percentAggregation" (change)="updateCalculationRule(stat.key, 'percentAggregation', $event)"><option value="additive">{{ t('Additive') }}</option><option value="multiplicative">{{ t('Multiplicative') }}</option></select></label>
+                    <label class="editor-field"><span>{{ t('Rounding') }}</span><select [attr.data-testid]="'rule-rounding-' + stat.key" [value]="calculationRule(stat.key).rounding" (change)="updateCalculationRule(stat.key, 'rounding', $event)"><option value="none">{{ t('None') }}</option><option value="nearest">{{ t('Nearest integer') }}</option><option value="floor">{{ t('Down') }}</option><option value="ceil">{{ t('Up') }}</option></select></label>
+                    <label class="editor-field"><span>{{ t('Minimum') }}</span><input type="number" step="any" [attr.data-testid]="'rule-minimum-' + stat.key" [value]="calculationRule(stat.key).minimum ?? ''" (input)="updateCalculationRule(stat.key, 'minimum', $event)" /></label>
+                    <label class="editor-field"><span>{{ t('Maximum') }}</span><input type="number" step="any" [attr.data-testid]="'rule-maximum-' + stat.key" [value]="calculationRule(stat.key).maximum ?? ''" (input)="updateCalculationRule(stat.key, 'maximum', $event)" /></label>
+                  </article>
+                }
+              </div>
+              <div class="editor-form-actions">
+                <button class="button button-quiet" type="button" (click)="showBuilder()">{{ t('Cancel') }}</button>
+                <button class="button button-primary" type="button" data-testid="save-calculation-profile" (click)="saveCalculationProfile()">{{ t('Save profile') }}</button>
+              </div>
+            </div>
+          }
+          <p class="calculation-import-note">{{ t('Use Import JSON above to load a calculation-profiles.json document; it replaces the profile list while keeping heroes, items and arcanas.') }}</p>
+        </section>
+      </div>
+    }
+  </div>
+</main>
+
+@if (itemDetailsOpen() && selectedItem) {
+  <div class="item-detail-modal-backdrop" (click)="closeItemDetails()">
+    <section class="item-detail-modal" role="dialog" aria-modal="true" aria-labelledby="item-detail-title" (click)="$event.stopPropagation()" (keydown.escape)="closeItemDetails()">
+      <div class="item-dialog-heading">
+        <div><span class="eyebrow">{{ itemName(selectedItem) }}</span><h2 id="item-detail-title">{{ t('Details coming next') }}</h2></div>
+        <button class="item-dialog-close" type="button" autofocus [attr.aria-label]="t('Close details')" (click)="closeItemDetails()">×</button>
+      </div>
+      <p>{{ t('Ability cooldowns, damage estimates, and enemy armor calculations will be added in a later step. No ability data is assumed here.') }}</p>
+      @if (localizedPassives(selectedItem).length) {
+        <ul class="detail-passives">@for (passive of localizedPassives(selectedItem); track $index) { <li>{{ passive }}</li> }</ul>
+      }
+    </section>
+  </div>
+}
+
+@if (languageManagerOpen()) {
+  <div class="item-detail-modal-backdrop" (click)="closeLanguageManager()">
+    <section class="item-detail-modal language-manager-modal" role="dialog" aria-modal="true" aria-labelledby="language-manager-title" (click)="$event.stopPropagation()" (keydown.escape)="closeLanguageManager()">
+      <div class="item-dialog-heading">
+        <div><span class="eyebrow">{{ t('Language files') }}</span><h2 id="language-manager-title">{{ t('Add language') }}</h2></div>
+        <button class="item-dialog-close" type="button" [attr.aria-label]="t('Close language manager')" (click)="closeLanguageManager()">×</button>
+      </div>
+      <p>{{ t('Language file overview') }}</p>
+      <ul class="language-structure-list">
+        <li><code>languages/&lt;locale&gt;/ui.json</code> — {{ t('Interface text keyed by the English source phrase.') }}</li>
+        <li><code>languages/&lt;locale&gt;/heroes.json</code> — {{ t('Hero name and role, keyed by hero ID.') }}</li>
+        <li><code>languages/&lt;locale&gt;/items/&lt;tier&gt;.json</code> — {{ t('Item name, description, bonuses and passives, keyed by item ID.') }}</li>
+      </ul>
+      <p>{{ t('Shared game data stays separate: add an item there with a stable id, category, tier, cost, icon, effects and a recipe array of component IDs.') }}</p>
+      <p>{{ t('Hero records use an ID, baseStats and an optional icon; put the hero name and role in each language file.') }}</p>
+      <p>{{ t('Example item record. Recipe entries are existing component IDs, never translated names.') }}</p>
+      <pre class="language-json-example">{{ '{' }}
+  "id": "example-boots",
+  "category": "movement",
+  "tier": "basic",
+  "cost": 300,
+  "icon": "assets/items/example-boots.webp",
+  "effects": {{ '{ "movementSpeed": { "flat": 30 }, "attackSpeed": { "percent": 0.05 } }' }},
+  "recipe": [],
+  "provenance": {{ '{ "status": "unverified", "note": "Check against the game client" }' }}
+{{ '}' }}</pre>
+      <p>{{ t('Put local icons under public/assets/items and use assets/items/filename.webp; an imported JSON can also include a data:image base64 icon.') }}</p>
+      <pre class="language-json-example">{{ '{' }}
+  "schemaVersion": 1,
+  "locale": "pt-BR",
+  "languageName": "Português",
+  "direction": "ltr",
+  "messages": {{ '{ "Equipment": "Equipamento" }' }},
+  "entities": {{ '{ "heroes": { "devara": { "name": "Devara", "role": "Lutador" } }, "items": { "iron-sword": { "name": "Espada de Ferro" } } }' }}
+{{ '}' }}</pre>
+      <div class="language-manager-actions">
+        <button class="button button-quiet" type="button" (click)="exportLanguageTemplate()">{{ t('Download language template') }}</button>
+        <button class="button button-primary" type="button" (click)="languageFile.click()">{{ t('Import language JSON') }}</button>
+      </div>
+    </section>
+  </div>
+}

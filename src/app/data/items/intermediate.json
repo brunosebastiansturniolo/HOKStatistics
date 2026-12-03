@@ -1,0 +1,527 @@
+[
+  {
+    "id": "destiny",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2060,
+    "icon": "assets/items/destiny.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 60
+      },
+      "cooldownReduction": {
+        "flat": 5
+      }
+    },
+    "recipe": [
+      "thunderclap-brand",
+      "lance-of-swiftness"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Destiny",
+      "wikiImage": "HoK Data Dump 498.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1127.png"
+    }
+  },
+  {
+    "id": "starbreaker",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/starbreaker.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 90
+      },
+      "cooldownReduction": {
+        "flat": 10
+      },
+      "maxHealth": {
+        "flat": 700
+      },
+      "movementSpeed": {
+        "percent": 0.075
+      }
+    },
+    "recipe": [
+      "meteor",
+      "lance-of-swiftness"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Starbreaker",
+      "wikiImage": "HoK Data Dump 501.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1131.png"
+    }
+  },
+  {
+    "id": "deepfrost-siege",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2040,
+    "icon": "assets/items/deepfrost-siege.png",
+    "effects": {
+      "attackSpeed": {
+        "flat": 30
+      },
+      "maxHealth": {
+        "flat": 600
+      }
+    },
+    "recipe": [
+      "swiftstrike-lance",
+      "resilient-agate",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Deepfrost_Siege",
+      "wikiImage": "HoK Data Dump 499.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1128.png"
+    }
+  },
+  {
+    "id": "mortal-punisher",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/mortal-punisher.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 100
+      },
+      "attackSpeed": {
+        "flat": 25
+      },
+      "physicalLifesteal": {
+        "flat": 25
+      }
+    },
+    "recipe": [
+      "bloodsoul",
+      "swiftstrike-lance"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Mortal_Punisher",
+      "wikiImage": "HoK Data Dump 517.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/11210.png"
+    }
+  },
+  {
+    "id": "pure-sky",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2140,
+    "icon": "assets/items/pure-sky.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 80
+      },
+      "cooldownReduction": {
+        "flat": 10
+      },
+      "maxHealth": {
+        "flat": 500
+      }
+    },
+    "recipe": [
+      "storm-sword",
+      "sunglow-striker"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Pure_Sky",
+      "wikiImage": "HoK Data Dump 518.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/11311.png"
+    }
+  },
+  {
+    "id": "twilight-stream",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2040,
+    "icon": "assets/items/twilight-stream.png",
+    "effects": {
+      "magicPower": {
+        "flat": 140
+      },
+      "cooldownReduction": {
+        "flat": 10
+      },
+      "maxHealth": {
+        "flat": 300
+      }
+    },
+    "recipe": [
+      "nebulon-wood",
+      "sages-codex"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Twilight_Stream",
+      "wikiImage": "HoK Data Dump 534.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1727.png"
+    }
+  },
+  {
+    "id": "splendor",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/splendor.png",
+    "effects": {
+      "magicalLifesteal": {
+        "flat": 12
+      },
+      "cooldownReduction": {
+        "flat": 7.5
+      }
+    },
+    "recipe": [
+      "blood-clans-grimoire",
+      "sages-codex"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Splendor",
+      "wikiImage": "HoK Data Dump 533.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1239.png"
+    }
+  },
+  {
+    "id": "golden-blade",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2070,
+    "icon": "assets/items/golden-blade.png",
+    "effects": {
+      "attackSpeed": {
+        "flat": 20
+      },
+      "magicPower": {
+        "flat": 160
+      },
+      "movementSpeed": {
+        "percent": 0.05
+      }
+    },
+    "recipe": [
+      "swiftstrike-lance",
+      "primal-scepter"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Golden_Blade",
+      "wikiImage": "HoK Data Dump 535.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1728.png"
+    }
+  },
+  {
+    "id": "ardent-dominator",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2040,
+    "icon": "assets/items/ardent-dominator.png",
+    "effects": {
+      "magicPower": {
+        "flat": 200
+      },
+      "maxMana": {
+        "flat": 600
+      },
+      "manaRegen": {
+        "flat": 1.5
+      }
+    },
+    "recipe": [
+      "sparkling-sapphire",
+      "grand-staff",
+      "alchemists-amulet"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Ardent_Dominator",
+      "wikiImage": "HoK Data Dump 530.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1227.png"
+    }
+  },
+  {
+    "id": "venomous-staff",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2040,
+    "icon": "assets/items/venomous-staff.png",
+    "effects": {
+      "magicPower": {
+        "flat": 240
+      },
+      "cooldownReduction": {
+        "flat": 10
+      },
+      "movementSpeed": {
+        "percent": 0.05
+      }
+    },
+    "recipe": [
+      "grand-staff",
+      "sages-codex",
+      "spell-tome"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Venomous_Staff",
+      "wikiImage": "HoK Data Dump 536.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/12211.png"
+    }
+  },
+  {
+    "id": "spikemail",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2020,
+    "icon": "assets/items/spikemail.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 45
+      },
+      "physicalDefense": {
+        "flat": 300
+      },
+      "maxHealth": {
+        "flat": 700
+      }
+    },
+    "recipe": [
+      "nettle-gauntlet",
+      "protectors-cuirass"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Spikemail",
+      "wikiImage": "HoK Data Dump 214.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1327.png"
+    }
+  },
+  {
+    "id": "blood-rage",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/blood-rage.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 75
+      },
+      "maxHealth": {
+        "flat": 900
+      }
+    },
+    "recipe": [
+      "belt-of-might",
+      "thunderclap-brand"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Blood_Rage",
+      "wikiImage": "HoK Data Dump 215.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1328.png"
+    }
+  },
+  {
+    "id": "frigid-charge",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2100,
+    "icon": "assets/items/frigid-charge.png",
+    "effects": {
+      "physicalDefense": {
+        "flat": 150
+      },
+      "cooldownReduction": {
+        "flat": 7.5
+      }
+    },
+    "recipe": [
+      "belt-of-might",
+      "cloth-jerkin",
+      "cloth-jerkin"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Frigid_Charge",
+      "wikiImage": "HoK Data Dump 216.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1341.png"
+    }
+  },
+  {
+    "id": "boots-of-fortitude",
+    "category": "movement",
+    "tier": "advanced",
+    "cost": 710,
+    "icon": "assets/items/boots-of-fortitude.png",
+    "effects": {
+      "physicalDefense": {
+        "flat": 120
+      }
+    },
+    "recipe": [
+      "lightfoot-shoes",
+      "cloth-jerkin"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Boots_of_Fortitude",
+      "wikiImage": "HoK Data Dump 233.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1421.png"
+    }
+  },
+  {
+    "id": "boots-of-resistance",
+    "category": "movement",
+    "tier": "advanced",
+    "cost": 710,
+    "icon": "assets/items/boots-of-resistance.png",
+    "effects": {
+      "magicDefense": {
+        "flat": 120
+      }
+    },
+    "recipe": [
+      "lightfoot-shoes",
+      "anti-magic-cloak"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Boots_of_Resistance",
+      "wikiImage": "HoK Data Dump 234.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1422.png"
+    }
+  },
+  {
+    "id": "boots-of-tranquility",
+    "category": "movement",
+    "tier": "advanced",
+    "cost": 710,
+    "icon": "assets/items/boots-of-tranquility.png",
+    "effects": {
+      "cooldownReduction": {
+        "flat": 15
+      }
+    },
+    "recipe": [
+      "lightfoot-shoes"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Boots_of_Tranquility",
+      "wikiImage": "HoK Data Dump 235.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1423.png"
+    }
+  },
+  {
+    "id": "boots-of-the-arcane",
+    "category": "movement",
+    "tier": "advanced",
+    "cost": 710,
+    "icon": "assets/items/boots-of-the-arcane.png",
+    "effects": {
+      "manaRegen": {
+        "flat": 25
+      }
+    },
+    "recipe": [
+      "lightfoot-shoes",
+      "alchemists-amulet"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Boots_of_the_Arcane",
+      "wikiImage": "HoK Data Dump 236.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1424.png"
+    }
+  },
+  {
+    "id": "boots-of-dexterity",
+    "category": "movement",
+    "tier": "advanced",
+    "cost": 710,
+    "icon": "assets/items/boots-of-dexterity.png",
+    "effects": {
+      "attackSpeed": {
+        "flat": 20
+      }
+    },
+    "recipe": [
+      "lightfoot-shoes",
+      "dagger"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Boots_of_Dexterity",
+      "wikiImage": "HoK Data Dump 237.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1425.png"
+    }
+  },
+  {
+    "id": "boots-of-deftness",
+    "category": "movement",
+    "tier": "advanced",
+    "cost": 710,
+    "icon": "assets/items/boots-of-deftness.png",
+    "effects": {
+      "maxHealth": {
+        "flat": 300
+      }
+    },
+    "recipe": [
+      "lightfoot-shoes",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Boots_of_Deftness",
+      "wikiImage": "HoK Data Dump 238.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1426.png"
+    }
+  }
+]

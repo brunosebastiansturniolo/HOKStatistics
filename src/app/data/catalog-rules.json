@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "game": "Honor of Kings",
+    "sourcePolicy": "Editable community/reference data; verify against the active game patch.",
+    "dataRevision": 9
+  },
+  "buildSlots": 6,
+  "stats": [
+    { "key": "movementSpeed", "label": "Velocidad de movimiento", "shortLabel": "Movimiento", "unit": "u." },
+    { "key": "physicalAttack", "label": "Ataque físico", "shortLabel": "Ataque físico", "unit": "" },
+    { "key": "magicPower", "label": "Poder mágico", "shortLabel": "Poder mágico", "unit": "" },
+    { "key": "maxMana", "label": "Maná máximo", "shortLabel": "Maná", "unit": "" },
+    { "key": "maxHealth", "label": "Vida máxima", "shortLabel": "Vida", "unit": "" },
+    { "key": "physicalDefense", "label": "Defensa física", "shortLabel": "Defensa física", "unit": "" },
+    { "key": "magicDefense", "label": "Defensa mágica", "shortLabel": "Defensa mágica", "unit": "" },
+    { "key": "attackSpeed", "label": "Velocidad de ataque", "shortLabel": "Vel. de ataque", "unit": "%" },
+    { "key": "criticalRate", "label": "Probabilidad de crítico", "shortLabel": "Crítico", "unit": "%" },
+    { "key": "physicalLifesteal", "label": "Robo de vida físico", "shortLabel": "Robo físico", "unit": "%" },
+    { "key": "magicalLifesteal", "label": "Robo de vida mágico", "shortLabel": "Robo mágico", "unit": "%" },
+    { "key": "cooldownReduction", "label": "Reducción de enfriamiento", "shortLabel": "Red. enfriamiento", "unit": "%" },
+    { "key": "healthRegen", "label": "Regeneración de vida", "shortLabel": "Reg. vida", "unit": "/5 s" },
+    { "key": "manaRegen", "label": "Regeneración de maná", "shortLabel": "Reg. maná", "unit": "/5 s" },
+    { "key": "physicalPierce", "label": "Penetración física", "shortLabel": "Pen. física", "unit": "" },
+    { "key": "magicPierce", "label": "Penetración mágica", "shortLabel": "Pen. mágica", "unit": "" },
+    { "key": "criticalDamage", "label": "Daño crítico", "shortLabel": "Daño crítico", "unit": "%" }
+  ],
+  "categories": [
+    { "id": "physical", "label": "Physical", "order": 1 },
+    { "id": "magical", "label": "Magical", "order": 2 },
+    { "id": "defense", "label": "Defense", "order": 3 },
+    { "id": "movement", "label": "Movement", "order": 4 },
+    { "id": "jungling", "label": "Jungling", "order": 5 },
+    { "id": "roaming", "label": "Roaming", "order": 6 }
+  ],
+  "tiers": [
+    { "id": "advanced", "label": "Advanced", "order": 1, "allowsRecipe": true, "recipeComponent": false },
+    { "id": "basic", "label": "Basic", "order": 2, "allowsRecipe": false, "recipeComponent": true }
+  ],
+  "arcanaCategories": [
+    { "id": "red", "label": "Red", "order": 1, "slots": 10, "color": "#d84b4b" },
+    { "id": "green", "label": "Green", "order": 2, "slots": 10, "color": "#48a878" },
+    { "id": "blue", "label": "Blue", "order": 3, "slots": 10, "color": "#4e8bd6" }
+  ]
+}

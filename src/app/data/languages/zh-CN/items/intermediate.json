@@ -1,0 +1,21 @@
+{
+  "destiny": { "name": "命运" },
+  "starbreaker": { "name": "碎星者" },
+  "deepfrost-siege": { "name": "深霜围攻" },
+  "mortal-punisher": { "name": "制裁者" },
+  "pure-sky": { "name": "纯净苍穹" },
+  "twilight-stream": { "name": "暮色溪流" },
+  "splendor": { "name": "辉月" },
+  "golden-blade": { "name": "金色圣剑" },
+  "ardent-dominator": { "name": "炽热主宰" },
+  "venomous-staff": { "name": "毒杖" },
+  "spikemail": { "name": "反伤刺甲" },
+  "blood-rage": { "name": "血魔之怒" },
+  "frigid-charge": { "name": "冰霜冲击" },
+  "boots-of-fortitude": { "name": "抵抗之靴" },
+  "boots-of-resistance": { "name": "影忍之足" },
+  "boots-of-tranquility": { "name": "冷静之靴" },
+  "boots-of-the-arcane": { "name": "秘法之靴" },
+  "boots-of-dexterity": { "name": "急速战靴" },
+  "boots-of-deftness": { "name": "疾步之靴" }
+}

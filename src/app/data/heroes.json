@@ -1,0 +1,26 @@
+[
+  {
+    "id": "devara",
+    "baseStats": {
+      "movementSpeed": 370,
+      "physicalAttack": 170,
+      "magicPower": 0,
+      "maxMana": 0,
+      "maxHealth": 3400,
+      "physicalDefense": 120,
+      "magicDefense": 80,
+      "attackSpeed": 100,
+      "criticalRate": 0,
+      "physicalLifesteal": 0,
+      "magicalLifesteal": 0,
+      "cooldownReduction": 0,
+      "healthRegen": 0,
+      "manaRegen": 0
+    },
+    "icon": "assets/heroes/devara.webp",
+    "provenance": {
+      "status": "sample",
+      "note": "Base attributes are illustrative and editable."
+    }
+  }
+]

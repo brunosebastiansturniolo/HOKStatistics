@@ -1,0 +1,137 @@
+{
+  "alchemists-amulet": {
+    "name": "Amuleto del Alquimista"
+  },
+  "anti-magic-cloak": {
+    "name": "Capa Antimagia"
+  },
+  "belt-of-might": {
+    "name": "Cinturón de Poder"
+  },
+  "blood-clans-grimoire": {
+    "name": "Grimorio del Clan de Sangre"
+  },
+  "bloodsoul": {
+    "name": "Alma Sangrienta"
+  },
+  "cape-of-radiance": {
+    "name": "Capa de Resplandor"
+  },
+  "clandestine-cape": {
+    "name": "Capa Clandestina"
+  },
+  "cloth-jerkin": {
+    "name": "Jubón de Tela"
+  },
+  "cloud-piercer": {
+    "name": "Perforanubes"
+  },
+  "cuirass-of-swiftness": {
+    "name": "Coraza de Rapidez"
+  },
+  "dagger": {
+    "name": "Daga"
+  },
+  "darknight-breastplate": {
+    "name": "Peto Nocturno"
+  },
+  "evolution-crystal": {
+    "name": "Cristal de Evolución"
+  },
+  "enchantment-feather": {
+    "name": "Pluma de Encantamiento"
+  },
+  "frosthold-targe": {
+    "name": "Escudo de Fortaleza Helada"
+  },
+  "grand-staff": {
+    "name": "Bastón Mayor"
+  },
+  "hunting-knife": {
+    "name": "Cuchillo de Caza"
+  },
+  "ironbrand": {
+    "name": "Marca de Hierro"
+  },
+  "iron-sword": {
+    "name": "Espada de Hierro"
+  },
+  "knowledge-gem": {
+    "name": "Gema del Conocimiento"
+  },
+  "lance-of-swiftness": {
+    "name": "Lanza Veloz"
+  },
+  "lightfoot-shoes": {
+    "name": "Botas Ligeras"
+  },
+  "meteor": {
+    "name": "Meteoro"
+  },
+  "nebulon-wood": {
+    "name": "Madera Nebulosa"
+  },
+  "nettle-gauntlet": {
+    "name": "Guantelete de Ortigas"
+  },
+  "pearl-of-origin": {
+    "name": "Perla del Origen"
+  },
+  "primal-scepter": {
+    "name": "Cetro Primigenio"
+  },
+  "protectors-cuirass": {
+    "name": "Coraza del Protector"
+  },
+  "pugilists-gauntlet": {
+    "name": "Puños de Luchador"
+  },
+  "raging-claw": {
+    "name": "Garra Furiosa"
+  },
+  "relentless-blade": {
+    "name": "Hoja Implacable"
+  },
+  "resilient-agate": {
+    "name": "Ágata Resistente"
+  },
+  "revitalizing-crystal": {
+    "name": "Cristal Revitalizante"
+  },
+  "sages-codex": {
+    "name": "Códice del Sabio"
+  },
+  "shattered-grail": {
+    "name": "Grial Fragmentado"
+  },
+  "sparkling-sapphire": {
+    "name": "Zafiro Brillante"
+  },
+  "spell-tome": {
+    "name": "Tomo de Hechizos"
+  },
+  "stone-of-sorcery": {
+    "name": "Piedra de Hechicería"
+  },
+  "storm-sword": {
+    "name": "Espada de Tormenta"
+  },
+  "sunglow-striker": {
+    "name": "Golpeador del Resplandor Solar"
+  },
+  "swiftstrike-lance": {
+    "name": "Lanza de Golpe Veloz"
+  },
+  "sword-of-glory": {
+    "name": "Espada de Gloria"
+  },
+  "thunderclap-brand": {
+    "name": "Marca del Trueno"
+  },
+  "twinblades-of-destruction": {
+    "name": "Espadas Gemelas de la Destrucción"
+  },
+  "vampiric-scythe": {
+    "name": "Guadaña Vampírica"
+  }
+}

@@ -1,0 +1,1363 @@
+[
+  {
+    "id": "axe-of-torment",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2090,
+    "icon": "assets/items/axe-of-torment.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 80
+      },
+      "cooldownReduction": {
+        "flat": 10
+      },
+      "maxHealth": {
+        "flat": 500
+      }
+    },
+    "recipe": [
+      "sunglow-striker",
+      "meteor"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Axe_of_Torment",
+      "wikiImage": "HoK Data Dump 507.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1137.png"
+    }
+  },
+  {
+    "id": "eternity-blade",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2110,
+    "icon": "assets/items/eternity-blade.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 120
+      },
+      "criticalRate": {
+        "flat": 20
+      }
+    },
+    "recipe": [
+      "storm-sword",
+      "thunderclap-brand"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Eternity_Blade",
+      "wikiImage": "HoK Data Dump 503.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1133.png"
+    }
+  },
+  {
+    "id": "shadow-ripper",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2040,
+    "icon": "assets/items/shadow-ripper.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 45
+      },
+      "attackSpeed": {
+        "flat": 35
+      },
+      "criticalRate": {
+        "flat": 20
+      },
+      "movementSpeed": {
+        "percent": 0.075
+      }
+    },
+    "recipe": [
+      "twinblades-of-destruction",
+      "swiftstrike-lance"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Shadow_Ripper",
+      "wikiImage": "HoK Data Dump 506.png",
+      "wikiSource": "",
+      "note": "Estadísticas transcritas de las capturas del juego compartidas el 02/12/2026; pendientes de contraste con el cliente.",
+      "status": "user-screenshot",
+      "iconSource": "https://hokstats.gg/items/1136.png"
+    }
+  },
+  {
+    "id": "doomsday",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2060,
+    "icon": "assets/items/doomsday.png",
+    "effects": {
+      "physicalAttack": {
+        "percent": 0.4
+      },
+      "attackSpeed": {
+        "flat": 20
+      },
+      "physicalLifesteal": {
+        "flat": 20
+      },
+      "maxHealth": {
+        "flat": 500
+      }
+    },
+    "recipe": [
+      "ironbrand",
+      "bloodsoul"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Doomsday",
+      "wikiImage": "HoK Data Dump 497.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1126.png"
+    }
+  },
+  {
+    "id": "sparkforged-dagger",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 1840,
+    "icon": "assets/items/sparkforged-dagger.png",
+    "effects": {
+      "attackSpeed": {
+        "flat": 35
+      },
+      "movementSpeed": {
+        "percent": 0.08
+      }
+    },
+    "recipe": [
+      "swiftstrike-lance",
+      "dagger"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Sparkforged_Dagger",
+      "wikiImage": "HoK Data Dump 505.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1135.png"
+    }
+  },
+  {
+    "id": "bloodweeper",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2000,
+    "icon": "assets/items/bloodweeper.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 85
+      },
+      "physicalLifesteal": {
+        "flat": 25
+      },
+      "maxHealth": {
+        "flat": 500
+      }
+    },
+    "recipe": [
+      "bloodsoul",
+      "vampiric-scythe",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Bloodweeper",
+      "wikiImage": "HoK Data Dump 502.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1132.png"
+    }
+  },
+  {
+    "id": "daybreaker",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2570,
+    "icon": "assets/items/daybreaker.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 50
+      },
+      "attackSpeed": {
+        "flat": 35
+      },
+      "criticalRate": {
+        "flat": 10
+      }
+    },
+    "recipe": [
+      "cloud-piercer",
+      "swiftstrike-lance",
+      "pugilists-gauntlet"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Daybreaker",
+      "wikiImage": "HoK Data Dump 511.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1155.png"
+    }
+  },
+  {
+    "id": "master-sword",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2100,
+    "icon": "assets/items/master-sword.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 80
+      },
+      "criticalRate": {
+        "flat": 20
+      },
+      "maxMana": {
+        "flat": 500
+      },
+      "maxHealth": {
+        "flat": 500
+      }
+    },
+    "recipe": [
+      "thunderclap-brand",
+      "sword-of-glory",
+      "raging-claw"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Master_Sword",
+      "wikiImage": "HoK Data Dump 504.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1134.png"
+    }
+  },
+  {
+    "id": "siege-breaker",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2540,
+    "icon": "assets/items/siege-breaker.webp",
+    "effects": {
+      "physicalAttack": {
+        "flat": 150
+      },
+      "cooldownReduction": {
+        "flat": 5
+      }
+    },
+    "recipe": [
+      "storm-sword",
+      "storm-sword"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Siege_Breaker",
+      "wikiImage": "HoK Data Dump 508.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20508.png"
+    }
+  },
+  {
+    "id": "tempest",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/tempest.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 65
+      },
+      "attackSpeed": {
+        "flat": 25
+      }
+    },
+    "recipe": [
+      "meteor",
+      "dagger",
+      "dagger"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Dreamforged_-_Tempest",
+      "wikiImage": "HoK Data Dump 515.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1159.png"
+    }
+  },
+  {
+    "id": "dreamforged-skypiercer",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2040,
+    "icon": "assets/items/dreamforged-skypiercer.webp",
+    "effects": {
+      "physicalAttack": {
+        "flat": 100
+      },
+      "criticalRate": {
+        "flat": 10
+      },
+      "maxHealth": {
+        "flat": 800
+      }
+    },
+    "recipe": [
+      "storm-sword",
+      "pugilists-gauntlet",
+      "raging-claw"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Dreamforged_-_Skypiercer",
+      "wikiImage": "HoK Data Dump 516.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20516.png"
+    }
+  },
+  {
+    "id": "runic-blade",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2090,
+    "icon": "assets/items/runic-blade.webp",
+    "effects": {
+      "physicalAttack": {
+        "flat": 90
+      },
+      "magicDefense": {
+        "flat": 100
+      },
+      "maxHealth": {
+        "flat": 500
+      }
+    },
+    "recipe": [
+      "storm-sword",
+      "resilient-agate",
+      "anti-magic-cloak"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Runic_Blade",
+      "wikiImage": "Runic Blade 4.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/Runic%20Blade%204.png"
+    }
+  },
+  {
+    "id": "sky-dome",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 3280,
+    "icon": "assets/items/sky-dome.webp",
+    "effects": {
+      "physicalAttack": {
+        "flat": 100
+      },
+      "cooldownReduction": {
+        "flat": 10
+      },
+      "maxHealth": {
+        "flat": 500
+      }
+    },
+    "recipe": [
+      "pure-sky",
+      "pearl-of-origin"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Sky_Dome",
+      "wikiImage": "HoK Data Dump 513.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20513.png"
+    }
+  },
+  {
+    "id": "sunpool",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 3320,
+    "icon": "assets/items/sunpool.webp",
+    "effects": {
+      "attackSpeed": {
+        "flat": 25
+      },
+      "criticalRate": {
+        "flat": 10
+      },
+      "movementSpeed": {
+        "percent": 0.05
+      }
+    },
+    "recipe": [
+      "sunchaser",
+      "pearl-of-origin"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Sunpool",
+      "wikiImage": "HoK Data Dump 512.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20512.png"
+    }
+  },
+  {
+    "id": "sunchaser",
+    "category": "physical",
+    "tier": "advanced",
+    "cost": 2100,
+    "icon": "assets/items/sunchaser.png",
+    "effects": {
+      "attackSpeed": {
+        "flat": 20
+      },
+      "criticalRate": {
+        "flat": 15
+      },
+      "movementSpeed": {
+        "percent": 0.075
+      }
+    },
+    "recipe": [
+      "swiftstrike-lance",
+      "pugilists-gauntlet"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Sunchaser",
+      "wikiImage": "HoK Data Dump 509.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1141.png"
+    }
+  },
+  {
+    "id": "scepter-of-reverberation",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2100,
+    "icon": "assets/items/scepter-of-reverberation.png",
+    "effects": {
+      "magicPower": {
+        "flat": 240
+      },
+      "movementSpeed": {
+        "percent": 0.07
+      }
+    },
+    "recipe": [
+      "stone-of-sorcery",
+      "primal-scepter"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Scepter_of_Reverberation",
+      "wikiImage": "HoK Data Dump 539.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1233.png"
+    }
+  },
+  {
+    "id": "savant-s-wrath",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2140,
+    "icon": "assets/items/savant-s-wrath.png",
+    "effects": {
+      "magicPower": {
+        "flat": 240
+      }
+    },
+    "recipe": [
+      "grand-staff",
+      "spell-tome",
+      "spell-tome"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Savant's_Wrath",
+      "wikiImage": "HoK Data Dump 538.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1232.png"
+    }
+  },
+  {
+    "id": "mask-of-agony",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/mask-of-agony.png",
+    "effects": {
+      "magicPower": {
+        "flat": 20
+      },
+      "cooldownReduction": {
+        "flat": 5
+      },
+      "maxHealth": {
+        "flat": 800
+      }
+    },
+    "recipe": [
+      "stone-of-sorcery",
+      "sages-codex",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Mask_of_Agony",
+      "wikiImage": "HoK Data Dump 540.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1235.png"
+    }
+  },
+  {
+    "id": "void-staff",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2040,
+    "icon": "assets/items/void-staff.png",
+    "effects": {
+      "magicPower": {
+        "flat": 240
+      },
+      "maxHealth": {
+        "flat": 500
+      }
+    },
+    "recipe": [
+      "nebulon-wood",
+      "primal-scepter"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Void_Staff",
+      "wikiImage": "HoK Data Dump 537.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1231.png"
+    }
+  },
+  {
+    "id": "insatiable-tome",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2060,
+    "icon": "assets/items/insatiable-tome.png",
+    "effects": {
+      "magicPower": {
+        "flat": 180
+      },
+      "cooldownReduction": {
+        "flat": 10
+      },
+      "maxHealth": {
+        "percent": 0.01
+      }
+    },
+    "recipe": [
+      "blood-clans-grimoire",
+      "spell-tome",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Insatiable_Tome",
+      "wikiImage": "HoK Data Dump 545.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1240.png"
+    }
+  },
+  {
+    "id": "holy-grail",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2020,
+    "icon": "assets/items/holy-grail.png",
+    "effects": {
+      "magicPower": {
+        "flat": 180
+      },
+      "cooldownReduction": {
+        "flat": 15
+      },
+      "maxHealth": {
+        "flat": 500
+      }
+    },
+    "recipe": [
+      "sages-codex",
+      "shattered-grail",
+      "spell-tome"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Holy_Grail",
+      "wikiImage": "HoK Data Dump 529.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1226.png"
+    }
+  },
+  {
+    "id": "staves-of-sorcery",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2080,
+    "icon": "assets/items/staves-of-sorcery.png",
+    "effects": {
+      "magicPower": {
+        "flat": 180
+      },
+      "maxMana": {
+        "flat": 500
+      },
+      "maxHealth": {
+        "flat": 500
+      },
+      "movementSpeed": {
+        "percent": 0.08
+      }
+    },
+    "recipe": [
+      "sword-of-glory",
+      "grand-staff"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Staves_of_Sorcery",
+      "wikiImage": "HoK Data Dump 541.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1236.png"
+    }
+  },
+  {
+    "id": "augur-s-word",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2150,
+    "icon": "assets/items/augur-s-word.webp",
+    "effects": {
+      "magicPower": {
+        "flat": 140
+      },
+      "maxMana": {
+        "flat": 500
+      },
+      "maxHealth": {
+        "flat": 1000
+      }
+    },
+    "recipe": [
+      "grand-staff",
+      "evolution-crystal"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Augur's_Word",
+      "wikiImage": "HoK Data Dump 542.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20542.png"
+    }
+  },
+  {
+    "id": "breakthrough-robe",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2120,
+    "icon": "assets/items/breakthrough-robe.png",
+    "effects": {
+      "magicPower": {
+        "flat": 120
+      },
+      "maxHealth": {
+        "flat": 1000
+      }
+    },
+    "recipe": [
+      "nebulon-wood",
+      "primal-scepter"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Breakthrough_Robe",
+      "wikiImage": "HoK Data Dump 543.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1244.png"
+    }
+  },
+  {
+    "id": "frozen-breath",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2100,
+    "icon": "assets/items/frozen-breath.png",
+    "effects": {
+      "magicPower": {
+        "flat": 60
+      },
+      "cooldownReduction": {
+        "flat": 5
+      },
+      "maxHealth": {
+        "flat": 600
+      }
+    },
+    "recipe": [
+      "spell-tome",
+      "sages-codex",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Frozen_Breath",
+      "wikiImage": "HoK Data Dump 546.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1234.png"
+    }
+  },
+  {
+    "id": "moon-goddess",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 3240,
+    "icon": "assets/items/moon-goddess.webp",
+    "effects": {
+      "magicPower": {
+        "flat": 160
+      },
+      "cooldownReduction": {
+        "flat": 10
+      }
+    },
+    "recipe": [
+      "splendor",
+      "pearl-of-origin"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Moon_Goddess",
+      "wikiImage": "HoK Data Dump 547.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20547.png"
+    }
+  },
+  {
+    "id": "dawnlight",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2040,
+    "icon": "assets/items/dawnlight.png",
+    "effects": {
+      "cooldownReduction": {
+        "flat": 10
+      },
+      "physicalDefense": {
+        "flat": 240
+      },
+      "healthRegen": {
+        "flat": 150
+      }
+    },
+    "recipe": [
+      "cape-of-radiance",
+      "cloth-jerkin",
+      "revitalizing-crystal"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Dawnlight",
+      "wikiImage": "HoK Data Dump 221.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1353.png"
+    }
+  },
+  {
+    "id": "blazing-cape",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2040,
+    "icon": "assets/items/blazing-cape.png",
+    "effects": {
+      "physicalDefense": {
+        "flat": 150
+      },
+      "magicDefense": {
+        "flat": 150
+      },
+      "maxHealth": {
+        "percent": 0.011
+      }
+    },
+    "recipe": [
+      "protectors-cuirass",
+      "clandestine-cape"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Blazing_Cape",
+      "wikiImage": "HoK Data Dump 219.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1331.png"
+    }
+  },
+  {
+    "id": "ominous-premonition",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2020,
+    "icon": "assets/items/ominous-premonition.png",
+    "effects": {
+      "physicalDefense": {
+        "flat": 270
+      },
+      "maxHealth": {
+        "percent": 0.012
+      }
+    },
+    "recipe": [
+      "belt-of-might",
+      "protectors-cuirass"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Ominous_Premonition",
+      "wikiImage": "HoK Data Dump 222.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1333.png"
+    }
+  },
+  {
+    "id": "glacial-buckler",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2040,
+    "icon": "assets/items/glacial-buckler.png",
+    "effects": {
+      "cooldownReduction": {
+        "flat": 20
+      },
+      "physicalDefense": {
+        "flat": 240
+      },
+      "maxHealth": {
+        "flat": 600
+      }
+    },
+    "recipe": [
+      "frosthold-targe",
+      "cuirass-of-swiftness"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Glacial_Buckler",
+      "wikiImage": "HoK Data Dump 225.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1336.png"
+    }
+  },
+  {
+    "id": "succubus-cloak",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2020,
+    "icon": "assets/items/succubus-cloak.png",
+    "effects": {
+      "magicDefense": {
+        "flat": 200
+      },
+      "maxHealth": {
+        "percent": 0.01
+      },
+      "healthRegen": {
+        "flat": 100
+      }
+    },
+    "recipe": [
+      "clandestine-cape",
+      "anti-magic-cloak",
+      "revitalizing-crystal"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Succubus_Cloak",
+      "wikiImage": "HoK Data Dump 224.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1335.png"
+    }
+  },
+  {
+    "id": "cuirass-of-savagery",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2050,
+    "icon": "assets/items/cuirass-of-savagery.png",
+    "effects": {
+      "physicalAttack": {
+        "flat": 30
+      },
+      "physicalDefense": {
+        "flat": 220
+      },
+      "maxHealth": {
+        "flat": 900
+      },
+      "movementSpeed": {
+        "percent": 0.05
+      }
+    },
+    "recipe": [
+      "nettle-gauntlet",
+      "resilient-agate",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Cuirass_of_Savagery",
+      "wikiImage": "HoK Data Dump 227.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1338.png"
+    }
+  },
+  {
+    "id": "longnight-guardian",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2110,
+    "icon": "assets/items/longnight-guardian.png",
+    "effects": {
+      "magicDefense": {
+        "flat": 360
+      },
+      "maxHealth": {
+        "flat": 1000
+      }
+    },
+    "recipe": [
+      "darknight-breastplate",
+      "belt-of-might"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Longnight_Guardian",
+      "wikiImage": "HoK Data Dump 228.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1347.png"
+    }
+  },
+  {
+    "id": "sage-s-sanctuary",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2100,
+    "icon": "assets/items/sage-s-sanctuary.webp",
+    "effects": {
+      "physicalDefense": {
+        "flat": 140
+      },
+      "magicDefense": {
+        "flat": 140
+      }
+    },
+    "recipe": [],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Sage's_Sanctuary",
+      "wikiImage": "HoK Data Dump 226.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20226.png"
+    }
+  },
+  {
+    "id": "eye-of-the-phoenix",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2100,
+    "icon": "assets/items/eye-of-the-phoenix.png",
+    "effects": {
+      "magicDefense": {
+        "flat": 240
+      },
+      "maxHealth": {
+        "percent": 0.012
+      },
+      "healthRegen": {
+        "flat": 100
+      }
+    },
+    "recipe": [
+      "clandestine-cape",
+      "resilient-agate",
+      "revitalizing-crystal"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Eye_of_the_Phoenix",
+      "wikiImage": "HoK Data Dump 223.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1334.png"
+    }
+  },
+  {
+    "id": "overlord-s-platemail",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2070,
+    "icon": "assets/items/overlord-s-platemail.webp",
+    "effects": {
+      "physicalDefense": {
+        "flat": 100
+      },
+      "magicDefense": {
+        "flat": 50
+      },
+      "maxHealth": {
+        "flat": 1500
+      }
+    },
+    "recipe": [
+      "belt-of-might",
+      "resilient-agate",
+      "cloth-jerkin"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Overlord's_Platemail",
+      "wikiImage": "HoK Data Dump 220.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20220.png"
+    }
+  },
+  {
+    "id": "frostscar-s-embrace",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 2100,
+    "icon": "assets/items/frostscar-s-embrace.webp",
+    "effects": {
+      "physicalAttack": {
+        "flat": 40
+      },
+      "cooldownReduction": {
+        "flat": 10
+      },
+      "maxMana": {
+        "flat": 500
+      },
+      "physicalDefense": {
+        "flat": 240
+      },
+      "maxHealth": {
+        "flat": 500
+      }
+    },
+    "recipe": [
+      "sword-of-glory",
+      "nettle-gauntlet",
+      "lance-of-swiftness"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Frostscar's_Embrace",
+      "wikiImage": "HoK Data Dump 229.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20229.png"
+    }
+  },
+  {
+    "id": "phantom",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 3350,
+    "icon": "assets/items/phantom.webp",
+    "effects": {
+      "physicalAttack": {
+        "flat": 40
+      },
+      "maxHealth": {
+        "percent": 0.01
+      }
+    },
+    "recipe": [
+      "blood-rage",
+      "pearl-of-origin"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Phantom",
+      "wikiImage": "HoK Data Dump 230.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20230.png"
+    }
+  },
+  {
+    "id": "winter",
+    "category": "defense",
+    "tier": "advanced",
+    "cost": 3350,
+    "icon": "assets/items/winter.webp",
+    "effects": {
+      "physicalDefense": {
+        "flat": 240
+      },
+      "maxHealth": {
+        "percent": 0.01
+      }
+    },
+    "recipe": [
+      "frigid-charge",
+      "pearl-of-origin"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Winter",
+      "wikiImage": "HoK Data Dump 231.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20231.png"
+    }
+  },
+  {
+    "id": "runeblade",
+    "category": "jungling",
+    "tier": "advanced",
+    "cost": 2160,
+    "icon": "assets/items/runeblade.png",
+    "effects": {
+      "magicPower": {
+        "flat": 150
+      },
+      "cooldownReduction": {
+        "flat": 5
+      },
+      "movementSpeed": {
+        "percent": 0.07
+      }
+    },
+    "recipe": [
+      "hunting-knife",
+      "sages-codex",
+      "primal-scepter"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Runeblade",
+      "wikiImage": "HoK Data Dump 243.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1531.png"
+    }
+  },
+  {
+    "id": "rapacious-bite",
+    "category": "jungling",
+    "tier": "advanced",
+    "cost": 2160,
+    "icon": "assets/items/rapacious-bite.png",
+    "effects": {
+      "cooldownReduction": {
+        "flat": 5
+      },
+      "maxHealth": {
+        "percent": 0.012
+      },
+      "movementSpeed": {
+        "percent": 0.06
+      }
+    },
+    "recipe": [
+      "relentless-blade",
+      "thunderclap-brand",
+      "lance-of-swiftness"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Rapacious_Bite",
+      "wikiImage": "HoK Data Dump 245.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1533.png"
+    }
+  },
+  {
+    "id": "giant-s-grip",
+    "category": "jungling",
+    "tier": "advanced",
+    "cost": 2160,
+    "icon": "assets/items/giant-s-grip.webp",
+    "effects": {
+      "physicalAttack": {
+        "flat": 90
+      },
+      "cooldownReduction": {
+        "flat": 5
+      },
+      "movementSpeed": {
+        "percent": 0.08
+      }
+    },
+    "recipe": [
+      "hunting-knife",
+      "resilient-agate",
+      "cuirass-of-swiftness"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Giant's_Grip",
+      "wikiImage": "HoK Data Dump 244.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20244.png"
+    }
+  },
+  {
+    "id": "sage-s-tome",
+    "category": "magical",
+    "tier": "advanced",
+    "cost": 2610,
+    "icon": "assets/items/sage-s-tome.webp",
+    "effects": {
+      "magicPower": {
+        "flat": 350
+      },
+      "cooldownReduction": {
+        "flat": 10
+      }
+    },
+    "recipe": [
+      "grand-staff",
+      "sages-codex"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Tome_of_Wisdom",
+      "wikiImage": "HoK Data Dump 544.png",
+      "wikiSource": "",
+      "note": "La ficha está titulada Tome of Wisdom, pero su Infobox identifica al objeto como Sage's Tome; la receta también difiere entre Infobox y cuerpo del artículo.",
+      "status": "provisional",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20544.png"
+    }
+  },
+  {
+    "id": "guardian",
+    "category": "roaming",
+    "tier": "advanced",
+    "cost": 850,
+    "icon": "assets/items/guardian.png",
+    "effects": {
+      "maxHealth": {
+        "flat": 500
+      },
+      "movementSpeed": {
+        "percent": 0.06
+      }
+    },
+    "recipe": [
+      "knowledge-gem",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Guardian",
+      "wikiImage": "HoK Data Dump 247.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1714.png"
+    }
+  },
+  {
+    "id": "crimson-shadow",
+    "category": "roaming",
+    "tier": "advanced",
+    "cost": 850,
+    "icon": "assets/items/crimson-shadow.png",
+    "effects": {
+      "maxHealth": {
+        "flat": 500
+      },
+      "movementSpeed": {
+        "percent": 0.06
+      }
+    },
+    "recipe": [
+      "knowledge-gem",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Crimson_Shadow",
+      "wikiImage": "HoK Data Dump 248.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://hokstats.gg/items/1711.png"
+    }
+  },
+  {
+    "id": "stormchaser",
+    "category": "roaming",
+    "tier": "advanced",
+    "cost": 850,
+    "icon": "assets/items/stormchaser.webp",
+    "effects": {
+      "maxHealth": {
+        "flat": 500
+      },
+      "movementSpeed": {
+        "percent": 0.06
+      }
+    },
+    "recipe": [
+      "knowledge-gem",
+      "resilient-agate"
+    ],
+    "provenance": {
+      "source": "https://honor-of-kings.fandom.com/wiki/Stormchaser",
+      "wikiImage": "HoK Data Dump 249.png",
+      "wikiSource": "",
+      "note": "",
+      "status": "reference",
+      "iconSource": "https://honor-of-kings.fandom.com/wiki/Special:FilePath/HoK%20Data%20Dump%20249.png"
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "activeProfileId": "current-estimate",
+  "profiles": [
+    {
+      "id": "current-estimate",
+      "label": "Current estimate (unverified)",
+      "stats": {
+        "movementSpeed": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "physicalAttack": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "magicPower": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "maxMana": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "maxHealth": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "physicalDefense": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "magicDefense": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "attackSpeed": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "criticalRate": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "physicalLifesteal": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "magicalLifesteal": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "cooldownReduction": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "healthRegen": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" },
+        "manaRegen": { "percentBasis": "base-plus-flat", "percentAggregation": "additive", "rounding": "none" }
+      }
+    }
+  ]
+}

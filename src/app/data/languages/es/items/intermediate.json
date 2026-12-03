@@ -1,0 +1,125 @@
+{
+  "destiny": {
+    "name": "Destino",
+    "passives": [
+      "Passive - Dark Curtain: When taking fatal damage instead of dying immediately, gains invincible effect and 30% Movement Speed for 1s (0.5s for ranged heroes). (Cooldown: 120s)"
+    ],
+    "description": "Nullifies fatal damage",
+    "bonuses": "75 Physical attack, 15% Attack Speed and 500 Max Health"
+  },
+  "starbreaker": {
+    "name": "Rompestrellas",
+    "passives": [
+      "Passive - Sunder: 30% Physical Pierce"
+    ],
+    "description": "Anti-tank item",
+    "bonuses": "90 Physical Attack, 700 Max Health and 7.5% Movement Speed"
+  },
+  "deepfrost-siege": {
+    "name": "Asedio Escarchado",
+    "description": "Basic Attack and Skills Slows enemies",
+    "bonuses": "70 Physical Attack, 25% Attack Speed and 750 Max Health"
+  },
+  "mortal-punisher": {
+    "name": "Castigador Mortal",
+    "passives": [
+      "Passive - Revive: Recovers 375–750 Health",
+      "Passive - Imperil: Dealing damage with basic attacks or skills reduces the target's health recovery and lifesteal by 35% for 2.5 seconds."
+    ],
+    "description": "Lowers enemies’ HP regeneration",
+    "bonuses": "100 Physical Attack, 20% Attack Speed, and 20% Physical Lifesteal"
+  },
+  "pure-sky": {
+    "name": "Cielo Puro",
+    "passives": [
+      "Active - Dispel: Grants 30% damage reduction for 3s and can be used while crowd controlled.",
+      "Passive - Maim: Slows the target by 10–20% for 3s. Cooldown: 75s (Season 13 patch, verify)."
+    ],
+    "description": "Temporary damage reduction",
+    "bonuses": "80 Physical Attack, 10% Cooldown Reduction, and 150 Physical Defence"
+  },
+  "twilight-stream": {
+    "name": "Corriente Crepuscular",
+    "description": "Boosts Magical Pierce",
+    "bonuses": "160 Magical Attack, 10% Cooldown Reduction, and 500 Max Health"
+  },
+  "splendor": {
+    "name": "Esplendor",
+    "passives": [
+      "Active - Moonguard: Grants immunity to all effects but prevents movement, attacks, and skills for 1.5s. Cooldown: 75s (Season 13 patch, verify)."
+    ],
+    "description": "Temporary Invincibility",
+    "bonuses": "12% Magical Lifesteal, 160 Magical Attack and 7.5% Cooldown Reduction"
+  },
+  "golden-blade": {
+    "name": "Cuchilla Dorada",
+    "description": "Enhances Basic Attack overtime",
+    "bonuses": "20% Attack Speed, 150 Magical Attack, and 7.5% Movement Speed"
+  },
+  "ardent-dominator": {
+    "name": "Dominio Ardiente",
+    "description": "Grants a shield when HP drops below 30%",
+    "bonuses": "12% Magical Lifesteal, 160 Magical Attack and 7.5% Movement Speed"
+  },
+  "venomous-staff": {
+    "name": "Báculo Venenoso",
+    "description": "Lowers enemies’ HP regeneration",
+    "bonuses": "240 Magical Attack, 7.5% Cooldown Reduction, and 7.5% Movement Speed"
+  },
+  "spikemail": {
+    "name": "Cota de Púas",
+    "passives": [
+      "Passive - Countersiege: Enters a 3s counterattack stage, reflecting 35% of damage taken as True Damage (reduced with distance, up to 50%). Cooldown: 75s (Season 13 patch, verify)."
+    ],
+    "description": "Reflects Physical damage",
+    "bonuses": "300 Physical Attack and 360 Physical defense"
+  },
+  "blood-rage": {
+    "name": "Furia Sangrienta",
+    "passives": [
+      "Active - Blood Fury: Consumes 30% of current Health and grants a shield equal to 40% of Health.",
+      "Passive - Apoplexy: Basic Attacks deal physical damage equal to 1.5% of Max Health, increased by 25–50% while below 50% Health. Cooldown: 75s (Season 13 patch, verify)."
+    ],
+    "description": "Grants temporary shield and boosts basic attack",
+    "bonuses": "40 Physical Attack and 1000 Max Health"
+  },
+  "frigid-charge": {
+    "name": "Carga Gélida",
+    "passives": [
+      "Active - Impact: Creates a frost field, slowing enemies by 30–60%; after 0.75s freezes them and deals 100–200 magical damage.",
+      "Passive - Ice Armor: After hard crowd control (except suppression), grants a shield equal to 10% Health and 10% Resistance. Cooldown: 75s (Season 13 patch, verify)."
+    ],
+    "description": "Group Crowd Control",
+    "bonuses": "240 Physical Defense and 1000 Max Health"
+  },
+  "boots-of-fortitude": {
+    "name": "Botas de Fortaleza",
+    "description": "Reduces Physical damage",
+    "bonuses": "120 Physical Defense"
+  },
+  "boots-of-resistance": {
+    "name": "Botas de Resistencia",
+    "description": "Shortens Crowd Control by granting 30% resistance",
+    "bonuses": "120 Magical Defense"
+  },
+  "boots-of-tranquility": {
+    "name": "Botas de Tranquilidad",
+    "description": "Speeds Skills cooldown reduction",
+    "bonuses": "15% Cooldown reduction"
+  },
+  "boots-of-the-arcane": {
+    "name": "Botas Arcanas",
+    "description": "Magical Pierce",
+    "bonuses": "25 Mana/5 seconds"
+  },
+  "boots-of-dexterity": {
+    "name": "Botas de Destreza",
+    "description": "Boosts Attack Speed",
+    "bonuses": "20% Attack Speed"
+  },
+  "boots-of-deftness": {
+    "name": "Botas de Agilidad",
+    "description": "Grants Movement Speed",
+    "bonuses": "300 Max Health"
+  }
+}
