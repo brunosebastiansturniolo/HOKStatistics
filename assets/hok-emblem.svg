@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="27" y1="15" x2="102" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff1c5"/>
+      <stop offset=".35" stop-color="#e8c77d"/>
+      <stop offset=".7" stop-color="#a9793e"/>
+      <stop offset="1" stop-color="#f3d996"/>
+    </linearGradient>
+    <linearGradient id="enamel" x1="28" y1="22" x2="101" y2="107" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#243b58"/>
+      <stop offset="1" stop-color="#101b2c"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1="54" y1="25" x2="76" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffddd0"/>
+      <stop offset=".42" stop-color="#d95f57"/>
+      <stop offset="1" stop-color="#7e2639"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M64 5 78 17l20-2 2 20 17 12-9 18 5 20-19 8-10 18-20-5-20 5-10-18-19-8 5-20-9-18 17-12 2-20 20 2L64 5Z" fill="#101827" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M64 13 75 24l16-2 1 16 14 9-7 15 4 16-15 6-8 15-16-4-16 4-8-15-15-6 4-16-7-15 14-9 1-16 16 2 11-11Z" fill="url(#enamel)" stroke="#80633e" stroke-width="1.5"/>
+  <path d="m37 49 12-19 15 13 15-13 12 19-9 5-4-9-14 12-14-12-4 9-9-5Z" fill="url(#gold)" stroke="#fff0c4" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="m64 29 8 9-8 12-8-12 8-9Z" fill="url(#ruby)" stroke="#f7dda4" stroke-width="2"/>
+  <path d="M42 60h44M46 69h36M51 78h26" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="m64 48 7 11 15 1-11 9 4 14-15-8-15 8 4-14-11-9 15-1 7-11Z" fill="url(#gold)" stroke="#fff0c4" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="m64 56 3.8 7.7 8.5 1.2-6.2 6 1.5 8.4-7.6-4-7.6 4 1.5-8.4-6.2-6 8.5-1.2L64 56Z" fill="#293b53"/>
+  <circle cx="64" cy="38" r="3" fill="#fff1cf" filter="url(#glow)"/>
+  <path d="M34 94c9 9 19 14 30 17 11-3 21-8 30-17" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>
