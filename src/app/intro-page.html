@@ -1,113 +1,153 @@
-<main class="intro-screen" [class.intro-screen--light]="lightMode">
-  @if (!lightMode) {
-    <div class="intro-splash" aria-hidden="true">
-      <div class="intro-splash__lockup">
-        <span class="intro-splash__crest">
-          <i class="intro-splash__ring intro-splash__ring--outer"></i>
-          <i class="intro-splash__ring intro-splash__ring--inner"></i>
-          <img src="assets/hok-emblem.svg" alt="" />
-        </span>
-        <span class="intro-splash__wordmark"><strong>FORJA</strong><small>BUILD STUDIO</small></span>
-      </div>
-      <i class="intro-splash__shockwave"></i>
+<main class="intro-screen" [class.intro-screen--light]="lightMode" [class.intro-screen--active]="qualitySelected()">
+  <div class="intro-splash" aria-hidden="true" (animationend)="finishLogoAnimation($event)">
+    <div class="intro-splash__lockup">
+      <span class="intro-splash__crest">
+        <i class="intro-splash__ring intro-splash__ring--outer"></i>
+        <i class="intro-splash__ring intro-splash__ring--inner"></i>
+        <img src="assets/hok-emblem.svg" alt="" />
+      </span>
+      <span class="intro-splash__wordmark"><strong>FORJA</strong><small>BUILD STUDIO</small></span>
     </div>
-  }
-  <header class="intro-topbar">
-    <a class="intro-brand" routerLink="/" aria-label="Forja — inicio">
-      <span class="intro-brand__seal"><img src="assets/hok-emblem.svg" alt="" /></span>
-      <span><strong>FORJA</strong><small>BUILD STUDIO</small></span>
-    </a>
-    <div class="intro-tools">
-      <label class="intro-language"><span>{{ text('Language') }}</span>
-        <select [value]="language()" (change)="setLanguage($event)" [attr.aria-label]="text('Select language')">
-          @for (locale of locales; track locale.locale) { <option [value]="locale.locale">{{ languageName(locale.locale) }}</option> }
-        </select>
-      </label>
-      <button class="motion-toggle" type="button" [attr.aria-pressed]="lightMode" (click)="toggleLightMode()">
-        <span class="motion-toggle__icon" aria-hidden="true">{{ lightMode ? '◌' : '✧' }}</span>
-        <span>{{ lightMode ? text('Light mode on') : text('Light mode') }}</span>
-      </button>
-    </div>
-  </header>
+    <i class="intro-splash__shockwave"></i>
+  </div>
 
-  <section class="intro-hero" aria-labelledby="intro-title">
-    <div class="intro-copy">
-      <div class="intro-logo-reveal" aria-hidden="true">
-        <span class="intro-logo-reveal__sigil">
-          <i class="intro-logo-reveal__orbit intro-logo-reveal__orbit--outer"></i>
-          <i class="intro-logo-reveal__orbit intro-logo-reveal__orbit--inner"></i>
-          <i class="intro-logo-reveal__flare"></i>
-          <img src="assets/hok-emblem.svg" alt="" />
-          <i class="intro-logo-reveal__shard intro-logo-reveal__shard--one"></i>
-          <i class="intro-logo-reveal__shard intro-logo-reveal__shard--two"></i>
-          <i class="intro-logo-reveal__shard intro-logo-reveal__shard--three"></i>
-        </span>
-        <span class="intro-logo-reveal__wordmark"><strong>FORJA</strong><small>HONOR OF KINGS · BUILD STUDIO</small></span>
-      </div>
-      <p class="intro-pretitle">{{ text('The art of strategy, reborn') }}</p>
-      <h1 id="intro-title">{{ text('Forge your') }}<br /><em>{{ text('legend') }}</em></h1>
-      <p class="intro-description">{{ text('Build with intention. See every stat, every choice, every change — before the battle begins.') }}</p>
-      <a class="enter-forge" routerLink="/builder">
-        <span>{{ text('Enter the forge') }}</span><span class="enter-forge__arrow" aria-hidden="true">↗</span>
-      </a>
-      <div class="local-promise"><span class="local-promise__seal" aria-hidden="true">⌂</span>{{ text('Your builds stay yours. Private, local, portable.') }}</div>
-
-      <div class="intro-edition">
-        <span class="intro-edition__line"></span>
-        <span>{{ text('A personal atelier for every hero') }}</span>
-      </div>
-    </div>
-
-    <div class="intro-stage" (pointermove)="moveScene($event)" (pointerleave)="resetScene($event)" [attr.aria-label]="text('Original xianxia fantasy artwork')">
-      <div class="scene-world" aria-hidden="true">
-        <img class="scene-world__art" src="assets/intro/xianxia-realm.svg" alt="" />
-        <div class="scene-world__sky"></div>
-        <div class="scene-world__moon"></div>
-        <div class="scene-world__mountain scene-world__mountain--far"></div>
-        <div class="scene-world__mountain scene-world__mountain--mid"></div>
-        <div class="scene-world__palace"></div>
-        <div class="scene-world__mountain scene-world__mountain--near"></div>
-        <div class="scene-world__mist scene-world__mist--one"></div>
-        <div class="scene-world__mist scene-world__mist--two"></div>
-      </div>
-      @if (!lightMode) {
-        <div class="scene-glow" aria-hidden="true"></div>
-        <div class="scene-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="scene-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="scene-cinematic" aria-hidden="true">
-          <i class="scene-cinematic__aura"></i>
-          <i class="scene-cinematic__impact"></i>
-          <i class="scene-cinematic__cut"></i>
-          <i class="scene-cinematic__lens"></i>
-          <i class="scene-cinematic__ember scene-cinematic__ember--one"></i>
-          <i class="scene-cinematic__ember scene-cinematic__ember--two"></i>
-          <i class="scene-cinematic__ember scene-cinematic__ember--three"></i>
+  @if (logoAnimationComplete() && !qualitySelected()) {
+    <section class="experience-gate" role="dialog" aria-modal="true" aria-labelledby="experience-title">
+      <div class="experience-gate__panel">
+        <span class="experience-gate__eyebrow">FORJA · REALM ENGINE</span>
+        <h2 id="experience-title">{{ text('Choose your entrance') }}</h2>
+        <p>{{ text('Choose how much of the realm to awaken.') }}</p>
+        <div class="experience-gate__options">
+          <button class="experience-option experience-option--light" type="button" (click)="chooseQuality('light')">
+            <span class="experience-option__index">01 / LIGHT</span>
+            <strong>{{ text('Light experience') }}</strong>
+            <small>{{ text('A quiet, lightweight scene with essential motion.') }}</small>
+            <span class="experience-option__action">{{ text('Enter in light mode') }} <b aria-hidden="true">↗</b></span>
+          </button>
+          <button class="experience-option experience-option--heavy" type="button" (click)="chooseQuality('cinematic')">
+            <span class="experience-option__index">02 / FULL REALM</span>
+            <strong>{{ text('Full 3D experience') }}</strong>
+            <small>{{ text('A cinematic WebGL duel with original 3D xianxia fighters, music and combat effects.') }}</small>
+            <span class="experience-option__action">{{ text('Enter in full 3D') }} <b aria-hidden="true">✦</b></span>
+          </button>
         </div>
-      }
-      <div class="scene-frame" aria-hidden="true"></div>
-      <div class="portrait-halo" aria-hidden="true"></div>
-      <img class="immortal-portrait" [class.immortal-portrait--custom]="!!settings().portraitDataUrl" [src]="settings().portraitDataUrl || 'assets/intro/immortal-dancer.svg'" alt="" />
-      <div class="portrait-caption"><span>{{ text('THE IMMORTAL') }}</span><i></i>{{ text('Keeper of the dawn') }}</div>
-      <div class="portrait-actions">
-        <label class="portrait-button">✧ {{ text('Add your portrait') }}<input type="file" accept="image/png,image/jpeg,image/webp" (change)="choosePortrait($event)" /></label>
-        @if (settings().portraitDataUrl) { <button type="button" class="portrait-button portrait-button--quiet" (click)="removePortrait()">{{ text('Restore original') }}</button> }
-        <span>{{ text('Images stay on this device') }}</span>
+        <label class="intro-language experience-gate__language"><span>{{ text('Language') }}</span>
+          <select [value]="language()" (change)="setLanguage($event)" [attr.aria-label]="text('Select language')">
+            @for (locale of locales; track locale.locale) { <option [value]="locale.locale">{{ languageName(locale.locale) }}</option> }
+          </select>
+        </label>
+        <span class="experience-gate__footnote">{{ text('You can change this choice later.') }}</span>
       </div>
-      <span class="scene-coordinate scene-coordinate--top">35° 41′ N <b>✧</b> 116° 23′ E</span>
-      <span class="scene-coordinate scene-coordinate--bottom">{{ text('CLOUD SEA · ETERNAL PEAK') }}</span>
-    </div>
-  </section>
+    </section>
+  }
 
-  <footer class="intro-footer">
-    <div class="intro-pill"><span>01</span><strong>{{ text('Every stat, understood') }}</strong><small>{{ text('See the real impact of each choice') }}</small></div>
-    <div class="intro-pill"><span>02</span><strong>{{ text('Your own strategy') }}</strong><small>{{ text('Shape builds around your heroes') }}</small></div>
-    <div class="intro-pill"><span>03</span><strong>{{ text('Yours to carry') }}</strong><small>{{ text('JSON import · export · no account') }}</small></div>
-    <div class="intro-portability">
-      <input #introFile type="file" accept=".json,application/json" class="intro-file-input" (change)="importIntro($event)" />
-      <button type="button" (click)="introFile.click()">{{ text('Import intro JSON') }} ↑</button>
-      <button type="button" (click)="exportIntro()">{{ text('Export intro JSON') }} ↓</button>
-    </div>
-  </footer>
+  @if (openingCinematic()) {
+    <section class="opening-cinematic" [attr.aria-label]="text('Full 3D experience')">
+      @if (heavyMode) { <div #threeHost class="intro-three-host opening-cinematic__canvas" aria-hidden="true"></div> }
+      <div class="opening-cinematic__fallback" aria-hidden="true">
+        <span class="opening-cinematic__moon"></span>
+        <span class="opening-cinematic__ruin opening-cinematic__ruin--left"></span>
+        <span class="opening-cinematic__ruin opening-cinematic__ruin--right"></span>
+        <span class="opening-cinematic__figure opening-cinematic__figure--dawn"></span>
+        <span class="opening-cinematic__figure opening-cinematic__figure--dusk"></span>
+      </div>
+      <div class="opening-cinematic__grade" aria-hidden="true"></div>
+      <header class="opening-cinematic__hud">
+        <span class="cinematic-brand"><img src="assets/hok-emblem.svg" alt="" /><span><strong>FORJA</strong><small>REALM ENGINE</small></span></span>
+        <button class="opening-cinematic__skip" type="button" (click)="skipOpeningCinematic()">{{ text('Skip cinematic') }} <span aria-hidden="true">↗</span></button>
+      </header>
+      <div class="opening-cinematic__progress" aria-hidden="true"><i></i></div>
+    </section>
+  }
+
+  @if (qualitySelected() && !openingCinematic() && !cinematicStarted()) {
+    <section class="cinematic-prelude" aria-labelledby="cinematic-prelude-title">
+      <img class="cinematic-prelude__world" src="assets/intro/xianxia-realm.svg" alt="" />
+      <div class="cinematic-prelude__veil" aria-hidden="true"></div>
+      <header class="cinematic-prelude__header">
+        <span class="cinematic-brand"><img src="assets/hok-emblem.svg" alt="" /><span><strong>FORJA</strong><small>REALM ENGINE</small></span></span>
+        <div class="cinematic-prelude__tools">
+          <label class="intro-language"><span>{{ text('Language') }}</span>
+            <select [value]="language()" (change)="setLanguage($event)" [attr.aria-label]="text('Select language')">
+              @for (locale of locales; track locale.locale) { <option [value]="locale.locale">{{ languageName(locale.locale) }}</option> }
+            </select>
+          </label>
+          <button class="prelude-back" type="button" (click)="returnToQualityChoice()">{{ text('Change experience') }}</button>
+        </div>
+      </header>
+      <div class="cinematic-prelude__center">
+        <span class="cinematic-prelude__eyebrow">{{ text('A realm beyond the menu') }}</span>
+        <h1 id="cinematic-prelude-title">{{ text('The realm is waiting') }}</h1>
+        <p>{{ text('Tap the seal to begin') }}</p>
+        <button class="cinematic-launch" type="button" (click)="enterRealm()" [attr.aria-label]="text('Begin the cinematic')">
+          <i class="cinematic-launch__orbit cinematic-launch__orbit--outer"></i>
+          <i class="cinematic-launch__orbit cinematic-launch__orbit--inner"></i>
+          <span class="cinematic-launch__core"><img src="assets/hok-emblem.svg" alt="" /></span>
+        </button>
+        <span class="cinematic-prelude__brand">FORJA <i></i> HONOR OF KINGS</span>
+      </div>
+      <span class="cinematic-prelude__coordinates">35° 41′ N <b>✦</b> 116° 23′ E</span>
+    </section>
+  }
+
+  @if (qualitySelected() && cinematicStarted()) {
+    <section class="cinematic-experience" [class.cinematic-experience--ready]="sceneReady()" (pointermove)="moveScene($event)" (pointerleave)="resetScene($event)" [attr.aria-label]="text('Original xianxia fantasy artwork')">
+      @if (heavyMode) { <div #threeHost class="intro-three-host" aria-hidden="true"></div> }
+      <div class="cinematic-world" aria-hidden="true">
+        <img src="assets/intro/xianxia-realm.svg" alt="" />
+        <span class="cinematic-world__veil"></span>
+      </div>
+      <div class="cinematic-vignette" aria-hidden="true"></div>
+      @if (!lightMode) {
+        <div class="cinematic-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cinematic-energy" aria-hidden="true"><i></i><i></i><i></i></div>
+      }
+
+      <header class="cinematic-hud">
+        <a class="cinematic-brand" routerLink="/" aria-label="Forja — inicio"><img src="assets/hok-emblem.svg" alt="" /><span><strong>FORJA</strong><small>REALM ENGINE</small></span></a>
+        <div class="cinematic-hud__tools">
+          <span class="cinematic-mode">{{ lightMode ? text('Light experience') : text('Full 3D experience') }}</span>
+          <label class="intro-language"><span>{{ text('Language') }}</span>
+            <select [value]="language()" (change)="setLanguage($event)" [attr.aria-label]="text('Select language')">
+              @for (locale of locales; track locale.locale) { <option [value]="locale.locale">{{ languageName(locale.locale) }}</option> }
+            </select>
+          </label>
+          <button class="motion-toggle" type="button" [attr.aria-pressed]="lightMode" (click)="toggleLightMode()">
+            <span class="motion-toggle__icon" aria-hidden="true">{{ lightMode ? '◌' : '✧' }}</span>
+            <span>{{ lightMode ? text('Light mode on') : text('Light mode') }}</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="cinematic-story">
+        <div class="cinematic-copy">
+          <span class="cinematic-copy__eyebrow">{{ text('The art of strategy, reborn') }}</span>
+          <h1>{{ text('Forge your') }}<br /><em>{{ text('legend') }}</em></h1>
+          <p>{{ text('Build with intention. See every stat, every choice, every change — before the battle begins.') }}</p>
+          <a class="cinematic-enter" routerLink="/builder"><span>{{ text('Enter the forge') }}</span><i aria-hidden="true">↗</i></a>
+          <span class="cinematic-copy__promise">{{ text('Your builds stay yours. Private, local, portable.') }}</span>
+        </div>
+        <div class="cinematic-character" [class.cinematic-character--custom]="!!settings().portraitDataUrl" aria-hidden="true">
+          <span class="cinematic-character__aura"></span>
+          <img [src]="settings().portraitDataUrl || 'assets/intro/immortal-dancer.svg'" alt="" />
+          <span class="cinematic-character__caption"><strong>{{ text('THE IMMORTAL') }}</strong><i></i>{{ text('Keeper of the dawn') }}</span>
+        </div>
+      </div>
+
+      <div class="cinematic-bottom-bar">
+        <div class="cinematic-bottom-bar__identity"><span>01</span><div><strong>{{ text('A personal atelier for every hero') }}</strong><small>{{ text('Images stay on this device') }}</small></div></div>
+        <div class="cinematic-bottom-bar__actions">
+          <label class="portrait-button">✧ {{ text('Add your portrait') }}<input type="file" accept="image/png,image/jpeg,image/webp" (change)="choosePortrait($event)" /></label>
+          @if (settings().portraitDataUrl) { <button type="button" class="portrait-button portrait-button--quiet" (click)="removePortrait()">{{ text('Restore original') }}</button> }
+          <input #introFile type="file" accept=".json,application/json" class="intro-file-input" (change)="importIntro($event)" />
+          <button type="button" (click)="introFile.click()">{{ text('Import intro JSON') }} ↑</button>
+          <button type="button" (click)="exportIntro()">{{ text('Export intro JSON') }} ↓</button>
+        </div>
+      </div>
+      @if (sceneLoading()) { <p class="scene-status" role="status">{{ text('Preparing the 3D realm…') }}</p> }
+      @if (sceneFailed()) { <p class="scene-status scene-status--fallback" role="status">{{ text('WebGL could not start; the illustrated scene is being shown instead.') }}</p> }
+    </section>
+  }
   @if (message()) { <p class="intro-feedback" role="status">{{ message() }}</p> }
   @if (error()) { <p class="intro-feedback intro-feedback--error" role="alert">{{ error() }}</p> }
 </main>
