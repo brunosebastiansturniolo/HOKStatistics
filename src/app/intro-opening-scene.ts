@@ -4,7 +4,8 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
-const DURATION_SECONDS = 20;
+const DURATION_SECONDS = 16;
+const TIMELINE_SECONDS = 20;
 
 type ImmortalRig = {
   root: THREE.Group;
@@ -71,7 +72,7 @@ export class IntroOpeningScene {
     this.addCelestialGate();
     this.addRuinedSanctuary();
     this.dawnImmortal = this.createImmortal('#684b36', '#d9b469', '#e9c9a6', '#ffe08a', false);
-    this.duskImmortal = this.createImmortal('#a33243', '#e0b46b', '#d98b91', '#ff77a5', true);
+    this.duskImmortal = this.createImmortal('#982b42', '#e7bd72', '#e8a9b5', '#ff77a5', true);
     this.dawnImmortal.root.position.set(-4.3, -0.05, -6.5);
     this.duskImmortal.root.position.set(4.3, -0.05, -7.5);
     this.dawnImmortal.root.rotation.y = 0.65;
@@ -287,8 +288,8 @@ export class IntroOpeningScene {
     });
     const gold = new THREE.MeshStandardMaterial({ color: goldColor, metalness: 0.82, roughness: 0.23, emissive: magicColor, emissiveIntensity: 0.16 });
     const skin = new THREE.MeshPhysicalMaterial({ color: dusk ? '#f7d8c8' : '#e9c39e', roughness: 0.52, metalness: 0.01, clearcoat: 0.06 });
-    const hairMaterial = new THREE.MeshPhysicalMaterial({ color: dusk ? '#eeb18d' : '#e3d1a8', roughness: 0.55, metalness: 0.01, clearcoat: 0.08, clearcoatRoughness: 0.4 });
-    const hairLight = new THREE.MeshStandardMaterial({ color: dusk ? '#ffe1c9' : '#fff1d2', metalness: 0.02, roughness: 0.52 });
+    const hairMaterial = new THREE.MeshPhysicalMaterial({ color: dusk ? '#e8b3c2' : '#e6d3ad', roughness: 0.36, metalness: 0.01, clearcoat: 0.32, clearcoatRoughness: 0.28 });
+    const hairLight = new THREE.MeshStandardMaterial({ color: dusk ? '#ffe5eb' : '#fff3d4', metalness: 0.02, roughness: 0.38 });
     const glow = new THREE.MeshStandardMaterial({ color: magicColor, emissive: magicColor, emissiveIntensity: 0.55, metalness: 0.2, roughness: 0.28 });
     const faceShadow = new THREE.MeshStandardMaterial({ color: dusk ? '#4b3149' : '#62404d', roughness: 0.55 });
     const eyeWhite = new THREE.MeshStandardMaterial({ color: '#f5e8dc', roughness: 0.32 });
@@ -430,6 +431,21 @@ export class IntroOpeningScene {
       bodice.castShadow = true;
       root.add(bodice);
     } else {
+      const armor = new THREE.MeshPhysicalMaterial({ color: '#d9c9ae', roughness: 0.3, metalness: 0.34, clearcoat: 0.58 });
+      const plateShape = new THREE.Shape();
+      plateShape.moveTo(-0.36, 3.48);
+      plateShape.quadraticCurveTo(-0.48, 3.2, -0.37, 2.93);
+      plateShape.quadraticCurveTo(-0.27, 2.74, 0, 2.69);
+      plateShape.quadraticCurveTo(0.27, 2.74, 0.37, 2.93);
+      plateShape.quadraticCurveTo(0.48, 3.2, 0.36, 3.48);
+      plateShape.quadraticCurveTo(0, 3.58, -0.36, 3.48);
+      const breastplate = new THREE.Mesh(new THREE.ExtrudeGeometry(plateShape, {
+        depth: 0.055, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.025, bevelThickness: 0.025,
+      }), armor);
+      breastplate.position.z = 0.28;
+      breastplate.castShadow = true;
+      root.add(breastplate);
+
       const muscleShade = new THREE.MeshStandardMaterial({ color: '#b98f73', roughness: 0.68, transparent: true, opacity: 0.42 });
       for (const y of [2.82, 2.61, 2.4]) {
         const muscleLine = new THREE.CatmullRomCurve3([
@@ -485,6 +501,12 @@ export class IntroOpeningScene {
     const face = new THREE.Group();
     face.position.set(0, 4.13, 0.04);
     face.scale.setScalar(0.82);
+    if (!dusk) {
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(0.63, 0.034, 12, 72, Math.PI * 1.72), gold);
+      halo.position.set(0, 0.36, -0.2);
+      halo.rotation.z = Math.PI * 0.16;
+      face.add(halo);
+    }
     const head = new THREE.Mesh(new THREE.LatheGeometry([
       new THREE.Vector2(0.015, -0.47), new THREE.Vector2(0.12, -0.43), new THREE.Vector2(0.23, -0.28),
       new THREE.Vector2(0.31, -0.04), new THREE.Vector2(0.32, 0.18), new THREE.Vector2(0.27, 0.38),
@@ -500,6 +522,18 @@ export class IntroOpeningScene {
     hairCap.position.set(0, 0.34, -0.065);
     hair.add(hairCap);
     if (dusk) {
+      const fringeShape = new THREE.Shape();
+      fringeShape.moveTo(-0.31, 0.42);
+      fringeShape.bezierCurveTo(-0.22, 0.49, -0.11, 0.43, 0, 0.38);
+      fringeShape.bezierCurveTo(0.12, 0.47, 0.25, 0.45, 0.32, 0.39);
+      fringeShape.bezierCurveTo(0.24, 0.27, 0.22, 0.18, 0.16, 0.11);
+      fringeShape.quadraticCurveTo(0.08, 0.22, 0, 0.27);
+      fringeShape.quadraticCurveTo(-0.1, 0.15, -0.16, 0.11);
+      fringeShape.bezierCurveTo(-0.25, 0.23, -0.28, 0.34, -0.31, 0.42);
+      const fringe = new THREE.Mesh(new THREE.ShapeGeometry(fringeShape, 24), hairMaterial);
+      fringe.position.z = 0.315;
+      hair.add(fringe);
+
       for (const side of [-1, 1]) {
         const sideFringe = new THREE.Shape();
         sideFringe.moveTo(side * 0.24, 0.4);
@@ -560,15 +594,15 @@ export class IntroOpeningScene {
         const ear = new THREE.Group();
         const outerShape = new THREE.Shape();
         outerShape.moveTo(-0.16, 0);
-        outerShape.bezierCurveTo(-0.22, 0.3, -0.035, 0.65, 0.02, 0.84);
-        outerShape.bezierCurveTo(0.18, 0.66, 0.23, 0.3, 0.15, 0);
+        outerShape.bezierCurveTo(-0.22, 0.36, -0.035, 0.78, 0.02, 1.02);
+        outerShape.bezierCurveTo(0.18, 0.8, 0.23, 0.36, 0.15, 0);
         outerShape.quadraticCurveTo(0, -0.08, -0.16, 0);
         const outer = new THREE.Mesh(new THREE.ShapeGeometry(outerShape, 20), hairMaterial);
         outer.rotation.z = side * -0.2;
         const innerShape = new THREE.Shape();
         innerShape.moveTo(-0.09, 0.08);
-        innerShape.quadraticCurveTo(-0.09, 0.42, 0.025, 0.66);
-        innerShape.quadraticCurveTo(0.13, 0.4, 0.09, 0.08);
+        innerShape.quadraticCurveTo(-0.09, 0.52, 0.025, 0.82);
+        innerShape.quadraticCurveTo(0.13, 0.48, 0.09, 0.08);
         innerShape.quadraticCurveTo(0, 0.01, -0.09, 0.08);
         const inner = new THREE.Mesh(new THREE.ShapeGeometry(innerShape, 16), innerEar);
         inner.position.z = 0.025;
@@ -858,7 +892,7 @@ export class IntroOpeningScene {
     this.animationFrame = requestAnimationFrame(this.animate);
     const delta = Math.min(this.clock.getDelta(), 0.05);
     this.elapsed += delta;
-    const time = Math.min(this.elapsed, DURATION_SECONDS);
+    const time = Math.min(this.elapsed, DURATION_SECONDS) * TIMELINE_SECONDS / DURATION_SECONDS;
     this.animateCamera(time);
     this.animateDuel(time);
     this.animateEnergyArcs(time);

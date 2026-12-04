@@ -55,7 +55,7 @@ describe('IntroPage', () => {
     expect(compiled.querySelector('.opening-cinematic__progress')).toBeTruthy();
     expect(compiled.querySelector('.cinematic-prelude')).toBeNull();
     expect(compiled.querySelector('.cinematic-experience')).toBeNull();
-    vi.advanceTimersByTime(19_999);
+    vi.advanceTimersByTime(15_999);
     fixture.detectChanges();
     expect(compiled.querySelector('.opening-cinematic')).toBeTruthy();
     vi.advanceTimersByTime(1);

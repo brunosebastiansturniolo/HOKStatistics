@@ -15,7 +15,7 @@ import {
   templateUrl: './intro-page.html',
 })
 export class IntroPage implements OnDestroy {
-  private static readonly openingDurationMs = 20_000;
+  private static readonly openingDurationMs = 16_000;
   private readonly settingsStore = inject(IntroSettingsStore);
   private readonly gameData = inject(GameDataStore);
   private threeScene: { setPointer(x: number, y: number): void; dispose(): void } | null = null;
