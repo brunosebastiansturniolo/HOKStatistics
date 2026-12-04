@@ -21,7 +21,13 @@ describe('IntroPage', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('h1')?.textContent).toContain('Forja tu');
+    expect(compiled.querySelector('.intro-logo-reveal__sigil img')?.getAttribute('src')).toBe('assets/hok-emblem.svg');
+    expect(compiled.querySelector('.intro-logo-reveal__wordmark')?.textContent).toContain('FORJA');
+    expect(compiled.querySelector('.intro-splash__crest img')?.getAttribute('src')).toBe('assets/hok-emblem.svg');
     expect(compiled.querySelector('.scene-world')).toBeTruthy();
+    expect(compiled.querySelector('.scene-cinematic__impact')).toBeTruthy();
+    expect(compiled.querySelector('.scene-cinematic__cut')).toBeTruthy();
+    expect(compiled.querySelector('.scene-cinematic__lens')).toBeTruthy();
     expect(compiled.querySelector('.immortal-portrait')?.getAttribute('src')).toBe('assets/intro/immortal-dancer.svg');
     expect(compiled.querySelector<HTMLAnchorElement>('.enter-forge')?.getAttribute('href')).toBe('/builder');
   });
@@ -35,6 +41,7 @@ describe('IntroPage', () => {
     compiled.querySelector<HTMLButtonElement>('.motion-toggle')?.click();
     fixture.detectChanges();
     expect(compiled.querySelector('.intro-screen')?.classList.contains('intro-screen--light')).toBe(true);
+    expect(compiled.querySelector('.intro-splash')).toBeNull();
     expect(localStorage.getItem('honor-of-kings.intro.v1')).toContain('"mode":"light"');
 
     const language = compiled.querySelector<HTMLSelectElement>('.intro-language select')!;

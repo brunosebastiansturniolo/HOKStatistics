@@ -1,4 +1,17 @@
 <main class="intro-screen" [class.intro-screen--light]="lightMode">
+  @if (!lightMode) {
+    <div class="intro-splash" aria-hidden="true">
+      <div class="intro-splash__lockup">
+        <span class="intro-splash__crest">
+          <i class="intro-splash__ring intro-splash__ring--outer"></i>
+          <i class="intro-splash__ring intro-splash__ring--inner"></i>
+          <img src="assets/hok-emblem.svg" alt="" />
+        </span>
+        <span class="intro-splash__wordmark"><strong>FORJA</strong><small>BUILD STUDIO</small></span>
+      </div>
+      <i class="intro-splash__shockwave"></i>
+    </div>
+  }
   <header class="intro-topbar">
     <a class="intro-brand" routerLink="/" aria-label="Forja — inicio">
       <span class="intro-brand__seal"><img src="assets/hok-emblem.svg" alt="" /></span>
@@ -19,7 +32,18 @@
 
   <section class="intro-hero" aria-labelledby="intro-title">
     <div class="intro-copy">
-      <div class="intro-overline"><span></span>{{ text('HONOR OF KINGS · BUILD STUDIO') }}</div>
+      <div class="intro-logo-reveal" aria-hidden="true">
+        <span class="intro-logo-reveal__sigil">
+          <i class="intro-logo-reveal__orbit intro-logo-reveal__orbit--outer"></i>
+          <i class="intro-logo-reveal__orbit intro-logo-reveal__orbit--inner"></i>
+          <i class="intro-logo-reveal__flare"></i>
+          <img src="assets/hok-emblem.svg" alt="" />
+          <i class="intro-logo-reveal__shard intro-logo-reveal__shard--one"></i>
+          <i class="intro-logo-reveal__shard intro-logo-reveal__shard--two"></i>
+          <i class="intro-logo-reveal__shard intro-logo-reveal__shard--three"></i>
+        </span>
+        <span class="intro-logo-reveal__wordmark"><strong>FORJA</strong><small>HONOR OF KINGS · BUILD STUDIO</small></span>
+      </div>
       <p class="intro-pretitle">{{ text('The art of strategy, reborn') }}</p>
       <h1 id="intro-title">{{ text('Forge your') }}<br /><em>{{ text('legend') }}</em></h1>
       <p class="intro-description">{{ text('Build with intention. See every stat, every choice, every change — before the battle begins.') }}</p>
@@ -50,6 +74,15 @@
         <div class="scene-glow" aria-hidden="true"></div>
         <div class="scene-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="scene-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="scene-cinematic" aria-hidden="true">
+          <i class="scene-cinematic__aura"></i>
+          <i class="scene-cinematic__impact"></i>
+          <i class="scene-cinematic__cut"></i>
+          <i class="scene-cinematic__lens"></i>
+          <i class="scene-cinematic__ember scene-cinematic__ember--one"></i>
+          <i class="scene-cinematic__ember scene-cinematic__ember--two"></i>
+          <i class="scene-cinematic__ember scene-cinematic__ember--three"></i>
+        </div>
       }
       <div class="scene-frame" aria-hidden="true"></div>
       <div class="portrait-halo" aria-hidden="true"></div>
